@@ -26,9 +26,9 @@
       "typeVersion": 1,
       "position": [460, 300],
       "parameters": {
-        "operation": "getAll",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Policies_Renewals",
+        "operation": "search",
+        "base": {"__rl": true, "mode": "list", "value": "appa1IQxCWqYJTw8n"},
+        "table": {"__rl": true, "mode": "list", "value": "tbljLMxvxK8V1ag03"},
         "filterByFormula": "AND({Days to Renewal} <= 60, {Renewal Stage} != 'Renewed', {Renewal Stage} != 'Expired')",
         "options": {}
       },
@@ -91,8 +91,8 @@
       "position": [1120, 100],
       "parameters": {
         "operation": "update",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Policies_Renewals",
+        "base": {"__rl": true, "mode": "list", "value": "appa1IQxCWqYJTw8n"},
+        "table": {"__rl": true, "mode": "list", "value": "tbljLMxvxK8V1ag03"},
         "recordId": "={{ $json.airtable_record_id }}",
         "fields": {
           "Renewal Stage": "60D",
@@ -251,8 +251,8 @@
       "position": [1780, 240],
       "parameters": {
         "operation": "update",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Policies_Renewals",
+        "base": {"__rl": true, "mode": "list", "value": "appa1IQxCWqYJTw8n"},
+        "table": {"__rl": true, "mode": "list", "value": "tbljLMxvxK8V1ag03"},
         "recordId": "={{ $json.airtable_record_id }}",
         "fields": {
           "Renewal Stage": "Renewed",
@@ -290,8 +290,8 @@
       "position": [1560, 400],
       "parameters": {
         "operation": "update",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Policies_Renewals",
+        "base": {"__rl": true, "mode": "list", "value": "appa1IQxCWqYJTw8n"},
+        "table": {"__rl": true, "mode": "list", "value": "tbljLMxvxK8V1ag03"},
         "recordId": "={{ $json.airtable_record_id }}",
         "fields": {
           "Renewal Stage": "Update Coverage",
@@ -360,8 +360,8 @@
       "position": [1120, 500],
       "parameters": {
         "operation": "update",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Policies_Renewals",
+        "base": {"__rl": true, "mode": "list", "value": "appa1IQxCWqYJTw8n"},
+        "table": {"__rl": true, "mode": "list", "value": "tbljLMxvxK8V1ag03"},
         "recordId": "={{ $json.airtable_record_id }}",
         "fields": {
           "Renewal Stage": "={{ $json.days_to_renewal <= 15 ? '15D' : '7D' }}"
