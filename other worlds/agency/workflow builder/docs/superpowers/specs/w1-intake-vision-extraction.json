@@ -150,7 +150,8 @@
       "parameters": {
         "to": "={{ $json.body.From }}",
         "from": "={{ $json.twilio_whatsapp_number }}",
-        "body": "The photo you sent is blurry or unreadable. Please upload a clearer image of your {{ $json.missing_documents[0] }} so we can process your application."
+        "body": "={{ $json.missing_documents[0] }} so we can process your application. Please upload a clearer image.",
+        "config": {}
       },
       "credentials": {
         "twilioApi": "PkWDowjYqSLQWx4z"
@@ -165,8 +166,8 @@
       "position": [1360, 420],
       "parameters": {
         "operation": "update",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Quotes_Intake",
+        "baseId": "appa1IQxCWqYJTw8n",
+        "tableId": "tblxm5gwOfqbYmWqK",
         "recordId": "={{ $json.airtable_record_id }}",
         "fields": {
           "OCR Strike Count": "={{ $json.ocr_strike_count + 1 }}",
@@ -186,8 +187,8 @@
       "position": [1140, 480],
       "parameters": {
         "operation": "create",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Extracted_KYC",
+        "baseId": "appa1IQxCWqYJTw8n",
+        "tableId": "tbl7Mg0OzEdbOuQGy",
         "fields": {
           "Client": ["={{ $json.client_record_id }}"],
           "Quote": ["={{ $json.airtable_record_id }}"],
@@ -251,8 +252,8 @@
       "position": [2020, 540],
       "parameters": {
         "operation": "update",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Quotes_Intake",
+        "baseId": "appa1IQxCWqYJTw8n",
+        "tableId": "tblxm5gwOfqbYmWqK",
         "recordId": "={{ $json.airtable_record_id }}",
         "fields": {
           "Document Status": "Complete",
@@ -273,7 +274,7 @@
       "position": [2240, 540],
       "parameters": {
         "httpMethod": "POST",
-        "url": "https://your-n8n-instance/webhook/underwriter-brief",
+        "url": "https://simongreenmmm.app.n8n.cloud/webhook/underwriter-brief",
         "bodyParametersJson": {
           "client_record_id": "={{ $json.client_record_id }}",
           "airtable_record_id": "={{ $json.airtable_record_id }}",
@@ -293,7 +294,8 @@
       "parameters": {
         "to": "={{ $json.body.From }}",
         "from": "={{ $json.twilio_whatsapp_number }}",
-        "body": "We've reviewed your documents twice and need manual verification. Please visit our office or re-upload clearer documents. Your broker will contact you shortly."
+        "body": "We've reviewed your documents twice and need manual verification. Please visit our office or re-upload clearer documents. Your broker will contact you shortly.",
+        "config": {}
       },
       "credentials": {
         "twilioApi": "PkWDowjYqSLQWx4z"
@@ -308,8 +310,8 @@
       "position": [1360, 700],
       "parameters": {
         "operation": "update",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Quotes_Intake",
+        "baseId": "appa1IQxCWqYJTw8n",
+        "tableId": "tblxm5gwOfqbYmWqK",
         "recordId": "={{ $json.airtable_record_id }}",
         "fields": {
           "Document Status": "Requires Manual Verification",

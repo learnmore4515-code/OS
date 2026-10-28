@@ -115,7 +115,7 @@
       "parameters": {
         "to": "={{ $json.broker_email }}",
         "subject": "Renewal Sign-off Required - {{ $json.client_name }} - {{ $json.policy_number }}",
-        "body": "Dear Broker,\n\nPlease review and sign off on the following renewal terms:\n\nClient: {{ $json.client_name }}\nPolicy: {{ $json.policy_number }} ({{ $json.policy_type }})\nAdjusted Premium: KES {{ $json.adjusted_premium }}\nRenewal Date: {{ $json.renewal_date }}\nDraft Terms: {{ $json.draft_terms }}\n\nPlease approve or reject this draft.\n\n--- {{ $json.brokerage_name }} Insurance Automation System",
+        "message": "=Dear Broker,\n\nPlease review and sign off on the following renewal terms:\n\nClient: {{ $json.client_name }}\nPolicy: {{ $json.policy_number }} ({{ $json.policy_type }})\nAdjusted Premium: {{ $json.adjusted_premium }}\nRenewal Date: {{ $json.renewal_date }}\nDraft Terms: {{ $json.draft_terms }}\n\nPlease approve or reject this draft.\n\n--- {{ $json.brokerage_name }} Insurance Automation System",
         "bodyType": "html"
       },
       "credentials": {
@@ -235,7 +235,7 @@
       "parameters": {
         "to": "={{ $json.client_email }}",
         "subject": "Instant Cover Note - Policy {{ $json.policy_number }}",
-        "body": "Dear {{ $json.client_name }},\n\nYour insurance policy {{ $json.policy_number }} has been renewed.\n\nPremium paid: KES {{ $json.premium_amount }}\nRenewal effective: {{ $json.renewal_date }}\n\nThis email serves as your instant cover note. The official policy document will follow within 24 hours.\n\nThank you for choosing {{ $json.brokerage_name }}.\n\n— {{ $json.brokerage_name }} Team",
+        "message": "=Dear {{ $json.client_name }},\n\nYour insurance policy {{ $json.policy_number }} has been renewed.\n\nPremium paid: {{ $json.premium_amount }}\nRenewal effective: {{ $json.renewal_date }}\n\nThis email serves as your instant cover note. The official policy document will follow within 24 hours.\n\nThank you for choosing {{ $json.brokerage_name }}.\n\n— {{ $json.brokerage_name }} Team",
         "bodyType": "html"
       },
       "credentials": {

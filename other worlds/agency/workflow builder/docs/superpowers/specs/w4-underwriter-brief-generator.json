@@ -23,8 +23,8 @@
       "position": [460, 220],
       "parameters": {
         "operation": "get",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Clients",
+        "baseId": "appa1IQxCWqYJTw8n",
+        "tableId": "tblzPlPir25CCj5nZ",
         "recordId": "={{ $json.client_record_id }}",
         "options": {}
       },
@@ -41,8 +41,8 @@
       "position": [460, 380],
       "parameters": {
         "operation": "get",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Quotes_Intake",
+        "baseId": "appa1IQxCWqYJTw8n",
+        "tableId": "tblxm5gwOfqbYmWqK",
         "recordId": "={{ $json.airtable_record_id }}",
         "options": {}
       },
@@ -59,8 +59,8 @@
       "position": [460, 540],
       "parameters": {
         "operation": "getAll",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Extracted_KYC",
+        "baseId": "appa1IQxCWqYJTw8n",
+        "tableId": "tbl7Mg0OzEdbOuQGy",
         "filterByFormula": "{Quote} = '{{ $json.airtable_record_id }}'",
         "options": {}
       },
@@ -129,7 +129,7 @@
       "parameters": {
         "to": "={{ $json.underwriter_email }}",
         "subject": "Underwriter Brief - {{ $json.client.client_name }} - {{ $json.quote.quote_type }} Policy",
-        "body": "Dear Underwriting Team,\n\nPlease find attached the underwriter brief for a new insurance application.\n\nClient: {{ $json.client.client_name }}\nID Number: {{ $json.quote.id_number }}\nKRA PIN: {{ $json.quote.kra_pin }}\nPolicy Type: {{ $json.quote.quote_type }}\nDocument Completion: {{ $json.quote.completion_pct }}%\n\nOriginal attachments (IDs, KRA PIN, Logbook) are available via the download links included in the brief.\n\nODPC Compliant: All sensitive data encrypted at rest.\n\nBest regards,\n{{ $json.brokerage_name }} Insurance Automation System",
+        "message": "=Dear Underwriting Team,\n\nPlease find attached the underwriter brief for a new insurance application.\n\nClient: {{ $json.client.client_name }}\nID Number: {{ $json.quote.id_number }}\nKRA PIN: {{ $json.quote.kra_pin }}\nPolicy Type: {{ $json.quote.quote_type }}\nDocument Completion: {{ $json.quote.completion_pct }}%\n\nOriginal attachments (IDs, KRA PIN, Logbook) are available via the download links included in the brief.\n\nODPC Compliant: All sensitive data encrypted at rest.\n\nBest regards,\n{{ $json.brokerage_name }} Insurance Automation System",
         "bodyType": "html",
         "options": {}
       },
@@ -146,8 +146,8 @@
       "position": [1560, 380],
       "parameters": {
         "operation": "update",
-        "baseId": "={{ $json.airtable_base_id }}",
-        "tableId": "Quotes_Intake",
+        "baseId": "appa1IQxCWqYJTw8n",
+        "tableId": "tblxm5gwOfqbYmWqK",
         "recordId": "={{ $json.airtable_record_id }}",
         "fields": {
           "Document Status": "Brief Sent",
