@@ -192,7 +192,7 @@
       "typeVersion": 1,
       "position": [1340, 240],
       "parameters": {
-        "jsCode": "const phone = $json.client_phone;\nconst amount = Math.round($json.premium_amount);\nconst accountRef = $json.policy_number || $json.airtable_record_id;\nconst timestamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0];\nconst shortcode = $json.mpesa_shortcode || '';\nconst passkey = $json.mpesa_passkey || '';\nconst password = Buffer.from(shortcode + passkey + timestamp).toString('base64');\nreturn [{ json: { stk_push_url: 'https://api.safaricom.co.ke/mpesa/stkpush/v1/processrequest', headers: { Authorization: 'Bearer ' + ($json.access_token || ''), 'Content-Type': 'application/json' }, body: { BusinessShortCode: shortcode, Password: password, Timestamp: timestamp, TransactionType: 'CustomerPayBillOnline', Amount: amount, PartyA: phone, PartyB: shortcode, PhoneNumber: phone, CallBackURL: 'https://your-n8n-instance/webhook/mpesa-callback', AccountReference: accountRef, TransactionDesc: 'Insurance Premium Renewal' } } }];"
+        "jsCode": "const phone = $json.client_phone;\nconst amount = Math.round($json.premium_amount);\nconst accountRef = $json.policy_number || $json.airtable_record_id;\nconst now = new Date();\nconst timestamp = now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0') + String(now.getHours()).padStart(2, '0') + String(now.getMinutes()).padStart(2, '0') + String(now.getSeconds()).padStart(2, '0');\nconst shortcode = $json.mpesa_shortcode || '';\nconst passkey = $json.mpesa_passkey || '';\nconst password = Buffer.from(shortcode + passkey + timestamp).toString('base64');\nreturn [{ json: { stk_push_url: 'https://api.safaricom.co.ke/mpesa/stkpush/v1/processrequest', headers: { Authorization: 'Bearer ' + ($json.access_token || ''), 'Content-Type': 'application/json' }, body: { BusinessShortCode: shortcode, Password: password, Timestamp: timestamp, TransactionType: 'CustomerPayBillOnline', Amount: amount, PartyA: phone, PartyB: shortcode, PhoneNumber: phone, CallBackURL: 'https://your-n8n-instance/webhook/mpesa-callback', AccountReference: accountRef, TransactionDesc: 'Insurance Premium Renewal' } } }];"
       },
       "notes": "Build M-Pesa STK Push request payload for premium deposit"
     },
@@ -205,7 +205,7 @@
       "parameters": {
         "method": "POST",
         "url": "={{ $json.stk_push_url }}",
-        "authentication": "headerAuth",
+        "authentication": "none",
         "jsonParameters": true,
         "options": {
           "bodyContentJson": "={{ $json.body }}"
