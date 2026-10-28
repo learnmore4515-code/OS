@@ -153,7 +153,7 @@
         "body": "The photo you sent is blurry or unreadable. Please upload a clearer image of your {{ $json.missing_documents[0] }} so we can process your application."
       },
       "credentials": {
-        "twilioApi": "twilio-credential-id"
+        "twilioApi": "PkWDowjYqSLQWx4z"
       },
       "notes": "Ask client for clearer photo when OCR confidence is low"
     },
@@ -174,7 +174,7 @@
         }
       },
       "credentials": {
-        "airtableApi": "airtable-credential-id"
+        "airtableApi": "OrVifsbEHMS7loGO"
       },
       "notes": "Increment OCR strike count on blurry image re-ask"
     },
@@ -199,7 +199,7 @@
         }
       },
       "credentials": {
-        "airtableApi": "airtable-credential-id"
+        "airtableApi": "OrVifsbEHMS7loGO"
       },
       "notes": "Save extracted KYC data to Airtable (pass branch)"
     },
@@ -261,7 +261,7 @@
         }
       },
       "credentials": {
-        "airtableApi": "airtable-credential-id"
+        "airtableApi": "OrVifsbEHMS7loGO"
       },
       "notes": "Clear missing document flags at 100% completion"
     },
@@ -296,7 +296,7 @@
         "body": "We've reviewed your documents twice and need manual verification. Please visit our office or re-upload clearer documents. Your broker will contact you shortly."
       },
       "credentials": {
-        "twilioApi": "twilio-credential-id"
+        "twilioApi": "PkWDowjYqSLQWx4z"
       },
       "notes": "2-Strike exhausted: alert client to manual verification"
     },
@@ -317,7 +317,7 @@
         }
       },
       "credentials": {
-        "airtableApi": "airtable-credential-id"
+        "airtableApi": "OrVifsbEHMS7loGO"
       },
       "notes": "Flag record for broker review in Softr dashboard"
     }

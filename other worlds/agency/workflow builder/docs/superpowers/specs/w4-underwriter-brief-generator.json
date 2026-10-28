@@ -29,7 +29,7 @@
         "options": {}
       },
       "credentials": {
-        "airtableApi": "airtable-credential-id"
+        "airtableApi": "OrVifsbEHMS7loGO"
       },
       "notes": "Fetch client record details"
     },
@@ -47,7 +47,7 @@
         "options": {}
       },
       "credentials": {
-        "airtableApi": "airtable-credential-id"
+        "airtableApi": "OrVifsbEHMS7loGO"
       },
       "notes": "Fetch quote details including KYC data"
     },
@@ -65,7 +65,7 @@
         "options": {}
       },
       "credentials": {
-        "airtableApi": "airtable-credential-id"
+        "airtableApi": "OrVifsbEHMS7loGO"
       },
       "notes": "Fetch all extracted KYC documents for this quote"
     },
@@ -103,7 +103,7 @@
       "position": [1120, 380],
       "parameters": {
         "method": "POST",
-        "url": "https://api.your-pdf-service.com/convert",
+        "url": "https://api.pdf.co/v1/pdf/convert/from/html",
         "jsonParameters": true,
         "options": {
           "bodyContentJson": "={{ $json.brief_html }}"
@@ -134,7 +134,7 @@
         "options": {}
       },
       "credentials": {
-        "gmailOAuth2": "gmail-credential-id"
+        "gmailOAuth2": "ZVyOurLeKp023Ebx"
       },
       "notes": "Send PDF brief + attachment download links to underwriter (Jubilee/Britam/APA/CIC)"
     },
@@ -155,7 +155,7 @@
         }
       },
       "credentials": {
-        "airtableApi": "airtable-credential-id"
+        "airtableApi": "OrVifsbEHMS7loGO"
       },
       "notes": "Mark quote as underwriter brief sent"
     }
