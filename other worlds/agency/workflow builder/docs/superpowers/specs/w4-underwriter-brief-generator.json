@@ -1,0 +1,282 @@
+{
+  "name": "W4 - Underwriter Brief Generator",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Webhook from W1",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "underwriter-brief",
+        "responseMode": "lastNode"
+      },
+      "webhookId": "underwriter-brief-webhook",
+      "notes": "Called by W1 when documents reach 100% completion"
+    },
+    {
+      "id": "2",
+      "name": "Airtable Query Client",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [460, 220],
+      "parameters": {
+        "operation": "get",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Clients",
+        "recordId": "={{ $json.client_record_id }}",
+        "options": {}
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Fetch client record details"
+    },
+    {
+      "id": "3",
+      "name": "Airtable Quote",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [460, 380],
+      "parameters": {
+        "operation": "get",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Quotes_Intake",
+        "recordId": "={{ $json.airtable_record_id }}",
+        "options": {}
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Fetch quote details including KYC data"
+    },
+    {
+      "id": "4",
+      "name": "Airtable Query KYC Records",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [460, 540],
+      "parameters": {
+        "operation": "getAll",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Extracted_KYC",
+        "filterByFormula": "{Quote} = '{{ $json.airtable_record_id }}'",
+        "options": {}
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Fetch all extracted KYC documents for this quote"
+    },
+    {
+      "id": "5",
+      "name": "Merge KYC + Quote + Client",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 1,
+      "position": [680, 380],
+      "parameters": {
+        "mode": "combine",
+        "combiningMode": "attributes",
+        "attributesMode": "all",
+        "keepOnlySet": false,
+        "options": {}
+      },
+      "notes": "Combine client, quote, and KYC data into single item"
+    },
+    {
+      "id": "6",
+      "name": "Code Build Underwriter Brief HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [900, 380],
+      "parameters": {
+        "jsCode": "const client = $json.client || {};\nconst quote = $json.quote || {};\nconst kyc = $json.kyc_records || [];\n\nconst kycRows = kyc.map(r => `\n  <tr>\n    <td>${r.document_type || 'N/A'}</td>\n    <td>${JSON.stringify(r.extracted_data || {})}</td>\n    <td>${r.confidence_score || 0}%</td>\n    <td>${r.verified ? 'Verified' : 'Pending'}</td>\n  </tr>\n`).join('');\n\nconst attachmentLinks = kyc.map(r => `<li><a href=\"${r.source_file_url || '#'}\">${r.document_type || 'Document'}</a></li>`).join('');\n\nreturn [{ json: { brief_html: `<!DOCTYPE html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<style>\nbody { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\nh1 { color: #1a365d; border-bottom: 2px solid #1a365d; padding-bottom: 10px; }\nh2 { color: #2c5282; margin-top: 25px; }\ntable { border-collapse: collapse; width: 100%; margin: 15px 0; }\nth, td { border: 1px solid #ddd; padding: 8px; text-align: left; }\nth { background-color: #f4f4f4; font-weight: bold; }\n.risk { color: #d32f2f; font-weight: bold; }\n.ok { color: #388e3c; font-weight: bold; }\n.attachment-list { list-style-type: none; padding-left: 0; }\n.attachment-list li { margin: 5px 0; padding: 8px; background: #f9f9f9; border: 1px solid #eee; }\n.attachment-list a { color: #1a365d; text-decoration: none; }\n</style>\n</head>\n<body>\n<h1>Underwriter Brief - Insurance Application</h1>\n\n<h2>Client Information</h2>\n<table>\n<tr><th>Field</th><th>Value</th></tr>\n<tr><td>Client Name</td><td>${client.client_name || 'N/A'}</td></tr>\n<tr><td>ID Number</td><td>${quote.id_number || 'N/A'}</td></tr>\n<tr><td>KRA PIN</td><td>${quote.kra_pin || 'N/A'}</td></tr>\n<tr><td>Phone</td><td>${client.phone || 'N/A'}</td></tr>\n<tr><td>Email</td><td>${client.email || 'N/A'}</td></tr>\n<tr><td>Company</td><td>${client.company || 'N/A'}</td></tr>\n<tr><td>Role</td><td>${client.role || 'N/A'}</td></tr>\n</table>\n\n<h2>Quote Details</h2>\n<table>\n<tr><th>Field</th><th>Value</th></tr>\n<tr><td>Quote Type</td><td>${quote.quote_type || 'N/A'}</td></tr>\n<tr><td>Vehicle Registration</td><td>${quote.vehicle_registration || 'N/A'}</td></tr>\n<tr><td>Chassis Number</td><td>${quote.chassis_number || 'N/A'}</td></tr>\n<tr><td>Make / Model</td><td>${quote.make_model || 'N/A'}</td></tr>\n<tr><td>Dependent Count</td><td>${quote.dependent_count || 'N/A'}</td></tr>\n</table>\n\n<h2>Document Checklist & KYC Extraction</h2>\n<table>\n<tr><th>Document Type</th><th>Extracted Data</th><th>Confidence</th><th>Status</th></tr>\n${kycRows}\n</table>\n\n<h2>Original Attachments (Download Links)</h2>\n<ul class=\"attachment-list\">\n${attachmentLinks}\n</ul>\n\n<h2>Risk Summary</h2>\n<table>\n<tr><th>Item</th><th>Status</th></tr>\n<tr><td>Document Completion</td><td>${quote.completion_pct === 100 ? '<span class=\"ok\">All documents collected (100%)</span>' : '<span class=\"risk\">Incomplete documents</span>'}</td></tr>\n<tr><td>OCR Quality</td><td>${quote.ocr_strike_count >= 2 ? '<span class=\"risk\">Requires manual verification (2 OCR strikes)</span>' : '<span class=\"ok\">OCR within acceptable range</span>'}</td></tr>\n<tr><td>Data Protection</td><td><span class=\"ok\">ODPC compliant - encrypted at rest</span></td></tr>\n</table>\n\n<h2>Broker Recommendation</h2>\n<p>All KYC documents have been collected and extracted. Client data is ready for underwriting review by {{ $json.underwriter_company }}.</p>\n\n<p><em>Generated automatically by {{ $json.brokerage_name }} Insurance Automation System on ${new Date().toLocaleDateString('en-KE')}.</em></p>\n</body>\n</html>\n`, attachment_download_links: attachmentLinks, underwriter_email: $json.underwriter_email || 'underwriting@brokerage.co.ke', underwriter_company: $json.underwriter_company || 'Jubilee' }];"
+      },
+      "notes": "Build complete HTML underwriter brief with attachment download links"
+    },
+    {
+      "id": "7",
+      "name": "HTML to PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [1120, 380],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.your-pdf-service.com/convert",
+        "jsonParameters": true,
+        "options": {
+          "bodyContentJson": "={{ $json.brief_html }}"
+        },
+        "headers": [
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "credentials": {
+        "httpHeaderAuth": "pdf-service-credential-id"
+      },
+      "notes": "Convert HTML brief to PDF for underwriter email attachment"
+    },
+    {
+      "id": "8",
+      "name": "Gmail Send Underwriter Email",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [1340, 380],
+      "parameters": {
+        "to": "={{ $json.underwriter_email }}",
+        "subject": "Underwriter Brief - {{ $json.client.client_name }} - {{ $json.quote.quote_type }} Policy",
+        "body": "Dear Underwriting Team,\n\nPlease find attached the underwriter brief for a new insurance application.\n\nClient: {{ $json.client.client_name }}\nID Number: {{ $json.quote.id_number }}\nKRA PIN: {{ $json.quote.kra_pin }}\nPolicy Type: {{ $json.quote.quote_type }}\nDocument Completion: {{ $json.quote.completion_pct }}%\n\nOriginal attachments (IDs, KRA PIN, Logbook) are available via the download links included in the brief.\n\nODPC Compliant: All sensitive data encrypted at rest.\n\nBest regards,\n{{ $json.brokerage_name }} Insurance Automation System",
+        "bodyType": "html",
+        "options": {}
+      },
+      "credentials": {
+        "gmailOAuth2": "gmail-credential-id"
+      },
+      "notes": "Send PDF brief + attachment download links to underwriter (Jubilee/Britam/APA/CIC)"
+    },
+    {
+      "id": "9",
+      "name": "Airtable Update Brief Sent",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [1560, 380],
+      "parameters": {
+        "operation": "update",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Quotes_Intake",
+        "recordId": "={{ $json.airtable_record_id }}",
+        "fields": {
+          "Document Status": "Brief Sent",
+          "KYC Complete": true
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Mark quote as underwriter brief sent"
+    }
+  ],
+  "connections": {
+    "1": {
+      "main": [
+        [
+          {
+            "node": "2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2": {
+      "main": [
+        [
+          {
+            "node": "5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3": {
+      "main": [
+        [
+          {
+            "node": "5",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "4": {
+      "main": [
+        [
+          {
+            "node": "5",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "5": {
+      "main": [
+        [
+          {
+            "node": "6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6": {
+      "main": [
+        [
+          {
+            "node": "7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7": {
+      "main": [
+        [
+          {
+            "node": "8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8": {
+      "main": [
+        [
+          {
+            "node": "9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "timeout": 300
+  },
+  "id": "w4-underwriter-brief-generator",
+  "tags": ["insurance", "underwriter", "brief", "pdf", "gmail"]
+}

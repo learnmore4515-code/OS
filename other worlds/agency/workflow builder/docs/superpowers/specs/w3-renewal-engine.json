@@ -1,0 +1,591 @@
+{
+  "name": "W3 - Renewal Engine",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {
+        "rules": [
+          {
+            "hour": 7,
+            "minute": 0,
+            "timezone": "Africa/Nairobi"
+          }
+        ],
+        "options": {}
+      },
+      "notes": "Daily at 8:00 AM EAT (Nairobi) per requirements"
+    },
+    {
+      "id": "2",
+      "name": "Airtable Query Renewals Due",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [460, 300],
+      "parameters": {
+        "operation": "getAll",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Policies_Renewals",
+        "filterByFormula": "AND({Days to Renewal} <= 60, {Renewal Stage} != 'Renewed', {Renewal Stage} != 'Expired')",
+        "options": {}
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Fetch policies with renewal within 60 days that are not yet renewed"
+    },
+    {
+      "id": "3",
+      "name": "Switch Days to Renewal",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 1,
+      "position": [680, 300],
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.days_to_renewal }}",
+              "operation": "equals",
+              "value2": 60
+            },
+            {
+              "value1": "={{ $json.days_to_renewal }}",
+              "operation": "equals",
+              "value2": 30
+            },
+            {
+              "value1": "={{ $json.days_to_renewal }}",
+              "operation": "equals",
+              "value2": 15
+            },
+            {
+              "value1": "={{ $json.days_to_renewal }}",
+              "operation": "equals",
+              "value2": 7
+            }
+          ]
+        },
+        "defaultRules": []
+      },
+      "notes": "Route to 60D/30D/15D/7D/Expired branches based on days to renewal"
+    },
+    {
+      "id": "4",
+      "name": "Code Inflation-Adjusted Premium",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [900, 100],
+      "parameters": {
+        "jsCode": "const basePremium = $json.premium_amount || 0;\nconst inflationRate = 0.08; // 8% annual inflation adjustment\nconst adjustedPremium = Math.round(basePremium * (1 + inflationRate));\nreturn [{ json: { ...$json, adjusted_premium: adjustedPremium, inflation_rate: inflationRate } }];"
+      },
+      "notes": "Calculate inflation-adjusted premium at 60-day mark"
+    },
+    {
+      "id": "5",
+      "name": "Airtable Update Draft Terms",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [1120, 100],
+      "parameters": {
+        "operation": "update",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Policies_Renewals",
+        "recordId": "={{ $json.airtable_record_id }}",
+        "fields": {
+          "Renewal Stage": "60D",
+          "Premium Amount": "={{ $json.adjusted_premium }}",
+          "Draft Terms": "Renewal terms prepared for {{ $json.client_name }} - {{ $json.policy_type }} policy. Premium: KES {{ $json.adjusted_premium }}. Effective {{ $json.renewal_date }}.",
+          "Sign-off Status": "Pending"
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Save draft renewal terms for broker sign-off"
+    },
+    {
+      "id": "6",
+      "name": "Gmail Draft Broker Sign-off",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [1340, 100],
+      "parameters": {
+        "to": "={{ $json.broker_email }}",
+        "subject": "Renewal Sign-off Required - {{ $json.client_name }} - {{ $json.policy_number }}",
+        "body": "Dear Broker,\n\nPlease review and sign off on the following renewal terms:\n\nClient: {{ $json.client_name }}\nPolicy: {{ $json.policy_number }} ({{ $json.policy_type }})\nAdjusted Premium: KES {{ $json.adjusted_premium }}\nRenewal Date: {{ $json.renewal_date }}\nDraft Terms: {{ $json.draft_terms }}\n\nPlease approve or reject this draft.\n\n--- {{ $json.brokerage_name }} Insurance Automation System",
+        "bodyType": "html"
+      },
+      "credentials": {
+        "gmailOAuth2": "gmail-credential-id"
+      },
+      "notes": "Create Gmail draft for broker to sign off on 60D renewal terms"
+    },
+    {
+      "id": "7",
+      "name": "WhatsApp Interactive Buttons 30D",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [900, 300],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.twilio.com/2010-04-01/Accounts/{{ $json.twilio_account_sid }}/Messages.json",
+        "authentication": "basicAuth",
+        "jsonParameters": true,
+        "options": {
+          "bodyContentJson": {
+            "Body": "Your {{ $json.policy_type }} policy renews in {{ $json.days_to_renewal }} days. Choose an option:",
+            "From": "whatsapp:{{ $json.twilio_whatsapp_number }}",
+            "To": "whatsapp:{{ $json.client_phone }}",
+            "Action": {
+              "Button": "Choose an option",
+              "Sections": [
+                {
+                  "Rows": [
+                    {
+                      "Id": "renew_as_is",
+                      "Title": "Confirm Renewal",
+                      "Description": "Keep current coverage"
+                    },
+                    {
+                      "Id": "update_coverage",
+                      "Title": "Update Coverage",
+                      "Description": "Add assets / change cover"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "credentials": {
+        "twilioApi": "twilio-credential-id"
+      },
+      "notes": "Send WhatsApp Interactive Quick Reply buttons (Confirm Renewal / Update Coverage)"
+    },
+    {
+      "id": "8",
+      "name": "IF Button Response",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1120, 300],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body.ButtonId }}",
+              "operation": "equals",
+              "value2": "renew_as_is"
+            }
+          ]
+        }
+      },
+      "notes": "Branch: Confirm Renewal vs Update Coverage button response"
+    },
+    {
+      "id": "9",
+      "name": "Code M-Pesa STK Push Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1340, 240],
+      "parameters": {
+        "jsCode": "const phone = $json.client_phone;\nconst amount = Math.round($json.premium_amount);\nconst accountRef = $json.policy_number || $json.airtable_record_id;\nconst timestamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0];\nconst password = Buffer.from('{{ $json.mpesa_shortcode }}{{ $json.mpesa_passkey }}' + timestamp).toString('base64');\nreturn [{ json: { stk_push_url: 'https://api.safaricom.co.ke/mpesa/stkpush/v1/processrequest', headers: { Authorization: 'Bearer {{ $json.access_token }}', 'Content-Type': 'application/json' }, body: { BusinessShortCode: '{{ $json.mpesa_shortcode }}', Password: password, Timestamp: timestamp, TransactionType: 'CustomerPayBillOnline', Amount: amount, PartyA: phone, PartyB: '{{ $json.mpesa_shortcode }}', PhoneNumber: phone, CallBackURL: 'https://your-n8n-instance/webhook/mpesa-callback', AccountReference: accountRef, TransactionDesc: 'Insurance Premium Renewal' } } }];"
+      },
+      "notes": "Build M-Pesa STK Push request payload for premium deposit"
+    },
+    {
+      "id": "10",
+      "name": "HTTP Request M-Pesa STK Push",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [1560, 240],
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.stk_push_url }}",
+        "authentication": "headerAuth",
+        "jsonParameters": true,
+        "options": {
+          "bodyContentJson": "={{ $json.body }}"
+        },
+        "headers": [
+          {
+            "name": "Authorization",
+            "value": "={{ $json.headers.Authorization }}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      },
+      "credentials": {
+        "httpHeaderAuth": "mpesa-credential-id"
+      },
+      "notes": "Send M-Pesa STK Push to client's phone for premium deposit"
+    },
+    {
+      "id": "11",
+      "name": "Gmail Instant Cover Note",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [1560, 380],
+      "parameters": {
+        "to": "={{ $json.client_email }}",
+        "subject": "Instant Cover Note - Policy {{ $json.policy_number }}",
+        "body": "Dear {{ $json.client_name }},\n\nYour insurance policy {{ $json.policy_number }} has been renewed.\n\nPremium paid: KES {{ $json.premium_amount }}\nRenewal effective: {{ $json.renewal_date }}\n\nThis email serves as your instant cover note. The official policy document will follow within 24 hours.\n\nThank you for choosing {{ $json.brokerage_name }}.\n\n— {{ $json.brokerage_name }} Team",
+        "bodyType": "html"
+      },
+      "credentials": {
+        "gmailOAuth2": "gmail-credential-id"
+      },
+      "notes": "Send instant cover note email after successful M-Pesa payment"
+    },
+    {
+      "id": "12",
+      "name": "Airtable Update Renewed",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [1780, 240],
+      "parameters": {
+        "operation": "update",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Policies_Renewals",
+        "recordId": "={{ $json.airtable_record_id }}",
+        "fields": {
+          "Renewal Stage": "Renewed",
+          "Sign-off Status": "Approved",
+          "STK Push Sent": true,
+          "Cover Note Sent": true
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Mark policy as renewed after payment and cover note"
+    },
+    {
+      "id": "13",
+      "name": "WhatsApp Magic Link Update Coverage",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [1340, 400],
+      "parameters": {
+        "to": "={{ $json.client_phone }}",
+        "from": "={{ $json.twilio_whatsapp_number }}",
+        "body": "To update your coverage for {{ $json.policy_type }} policy {{ $json.policy_number }}, please upload updated documents here: {{ $json.magic_link }} — {{ $json.brokerage_name }} Team"
+      },
+      "credentials": {
+        "twilioApi": "twilio-credential-id"
+      },
+      "notes": "Send Magic Link to route client back to W1 intake for coverage update"
+    },
+    {
+      "id": "14",
+      "name": "Airtable Update Route W1",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [1560, 400],
+      "parameters": {
+        "operation": "update",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Policies_Renewals",
+        "recordId": "={{ $json.airtable_record_id }}",
+        "fields": {
+          "Renewal Stage": "Update Coverage",
+          "Magic Link Sent": true,
+          "Magic Link URL": "={{ $json.magic_link }}"
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Mark policy as routing to W1 intake for coverage update"
+    },
+    {
+      "id": "15",
+      "name": "WhatsApp 15D Reminder",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [900, 500],
+      "parameters": {
+        "to": "={{ $json.client_phone }}",
+        "from": "={{ $json.twilio_whatsapp_number }}",
+        "body": "Reminder: Your {{ $json.policy_type }} policy {{ $json.policy_number }} renews in {{ $json.days_to_renewal }} days. Please respond to avoid coverage lapse. — {{ $json.brokerage_name }} Team"
+      },
+      "credentials": {
+        "twilioApi": "twilio-credential-id"
+      },
+      "notes": "Send 15-day renewal reminder via WhatsApp"
+    },
+    {
+      "id": "16",
+      "name": "WhatsApp 7D Final Notice",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [900, 620],
+      "parameters": {
+        "to": "={{ $json.client_phone }}",
+        "from": "={{ $json.twilio_whatsapp_number }}",
+        "body": "FINAL NOTICE: Your {{ $json.policy_type }} policy {{ $json.policy_number }} renews in {{ $json.days_to_renewal }} days. Reply CONFIRM to renew now or contact your broker. — {{ $json.brokerage_name }} Team"
+      },
+      "credentials": {
+        "twilioApi": "twilio-credential-id"
+      },
+      "notes": "Send 7-day final renewal notice via WhatsApp"
+    },
+    {
+      "id": "17",
+      "name": "WhatsApp Expired Notice",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [900, 740],
+      "parameters": {
+        "to": "={{ $json.client_phone }}",
+        "from": "={{ $json.twilio_whatsapp_number }}",
+        "body": "Your {{ $json.policy_type }} policy {{ $json.policy_number }} has expired. Contact {{ $json.brokerage_name }} immediately to reinstate coverage. — {{ $json.brokerage_name }} Team"
+      },
+      "credentials": {
+        "twilioApi": "twilio-credential-id"
+      },
+      "notes": "Send lapsed policy notice with reinstatement link"
+    },
+    {
+      "id": "18",
+      "name": "Airtable Update Renewal Stage",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [1120, 500],
+      "parameters": {
+        "operation": "update",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Policies_Renewals",
+        "recordId": "={{ $json.airtable_record_id }}",
+        "fields": {
+          "Renewal Stage": "={{ $json.days_to_renewal <= 15 ? '15D' : '7D' }}"
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Update renewal stage after sending reminder"
+    }
+  ],
+  "connections": {
+    "1": {
+      "main": [
+        [
+          {
+            "node": "2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2": {
+      "main": [
+        [
+          {
+            "node": "3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3": {
+      "main": [
+        [
+          {
+            "node": "4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "7",
+            "type": "main",
+            "index": 1
+          }
+        ],
+        [
+          {
+            "node": "15",
+            "type": "main",
+            "index": 2
+          }
+        ],
+        [
+          {
+            "node": "16",
+            "type": "main",
+            "index": 3
+          }
+        ],
+        [
+          {
+            "node": "17",
+            "type": "main",
+            "index": 4
+          }
+        ]
+      ]
+    },
+    "4": {
+      "main": [
+        [
+          {
+            "node": "5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5": {
+      "main": [
+        [
+          {
+            "node": "6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6": {
+      "main": [
+        []
+      ]
+    },
+    "7": {
+      "main": [
+        [
+          {
+            "node": "8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8": {
+      "main": [
+        [
+          {
+            "node": "9",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "13",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "9": {
+      "main": [
+        [
+          {
+            "node": "10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "10": {
+      "main": [
+        [
+          {
+            "node": "11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11": {
+      "main": [
+        [
+          {
+            "node": "12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12": {
+      "main": [
+        []
+      ]
+    },
+    "13": {
+      "main": [
+        [
+          {
+            "node": "14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "14": {
+      "main": [
+        []
+      ]
+    },
+    "15": {
+      "main": [
+        [
+          {
+            "node": "18",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "16": {
+      "main": [
+        [
+          {
+            "node": "18",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "17": {
+      "main": [
+        []
+      ]
+    },
+    "18": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "timeout": 300
+  },
+  "id": "w3-renewal-engine",
+  "tags": ["insurance", "renewal", "m-pesa", "whatsapp", "schedule"]
+}

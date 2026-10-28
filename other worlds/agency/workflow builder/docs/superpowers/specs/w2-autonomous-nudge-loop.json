@@ -1,0 +1,414 @@
+{
+  "name": "W2 - Autonomous Nudge Loop",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {
+        "rules": [
+          {
+            "hour": 8,
+            "minute": 0,
+            "timezone": "Africa/Nairobi"
+          }
+        ],
+        "options": {}
+      },
+      "notes": "Daily at 8:00 AM EAT (Nairobi) - 9:00 AM EAT per requirements"
+    },
+    {
+      "id": "2",
+      "name": "Airtable Query Pending Quotes",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [460, 300],
+      "parameters": {
+        "operation": "getAll",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Quotes_Intake",
+        "filterByFormula": "AND({Document Status} != 'Complete', {Document Status} != 'Requires Manual Verification')",
+        "options": {}
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Fetch all quotes where documents are not yet complete"
+    },
+    {
+      "id": "3",
+      "name": "SplitInBatches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 1,
+      "position": [680, 300],
+      "parameters": {
+        "batchSize": 50,
+        "allItems": true
+      },
+      "notes": "Process quotes in batches of 50"
+    },
+    {
+      "id": "4",
+      "name": "Code Nudge Eligibility",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [900, 300],
+      "parameters": {
+        "jsCode": "const now = new Date();\nconst lastNudge = $json.last_nudge_at ? new Date($json.last_nudge_at) : null;\nconst hoursSinceNudge = lastNudge ? (now - lastNudge) / (1000 * 60 * 60) : Infinity;\nconst missingDocs = $json.missing_documents || [];\nconst isComplete = $json.completion_pct === 100;\nconst needsNudge = !isComplete && missingDocs.length > 0 && hoursSinceNudge >= 48;\nconst shouldEscalate = $json.quote_type === 'Motor' && hoursSinceNudge >= 168 && !isComplete;\nreturn [{ json: { ...$json, needs_nudge: needsNudge, should_escalate: shouldEscalate, hours_since_nudge: Math.round(hoursSinceNudge), missing_docs_count: missingDocs.length } }];"
+      },
+      "notes": "Determine if each quote needs a nudge (48h since last) or escalation (7 days)"
+    },
+    {
+      "id": "5",
+      "name": "IF Needs Nudge",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1120, 240],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.needs_nudge }}",
+              "operation": "isTrue"
+            }
+          ]
+        }
+      },
+      "notes": "Branch: needs nudge vs escalation check"
+    },
+    {
+      "id": "6",
+      "name": "Code Build Magic Link",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1340, 160],
+      "parameters": {
+        "jsCode": "const baseUrl = 'https://your-app.softr.app/document-upload';\nconst recordId = $json.airtable_record_id;\nconst clientId = $json.client_record_id;\nconst quoteType = $json.quote_type || 'general';\nconst magicLink = baseUrl + '?record_id=' + encodeURIComponent(recordId) + '&client_id=' + encodeURIComponent(clientId) + '&quote_type=' + encodeURIComponent(quoteType);\nreturn [{ json: { magic_link: magicLink, magic_link_qr: 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(magicLink) } }];"
+      },
+      "notes": "Build Softr Magic Link with pre-filled record IDs"
+    },
+    {
+      "id": "7",
+      "name": "WhatsApp Nudge Message",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [1560, 160],
+      "parameters": {
+        "to": "={{ $json.client_phone }}",
+        "from": "={{ $json.twilio_whatsapp_number }}",
+        "body": "Hi {{ $json.client_name }}, we're still waiting on {{ $json.missing_documents.join(', ') }} to complete your {{ $json.quote_type }} insurance application. Please upload here: {{ $json.magic_link }} You can also reply with photos directly on WhatsApp. — {{ $json.brokerage_name }} Team"
+      },
+      "credentials": {
+        "twilioApi": "twilio-credential-id"
+      },
+      "notes": "Send personalized WhatsApp nudge with Magic Link"
+    },
+    {
+      "id": "8",
+      "name": "Airtable Update Nudge Count",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [1780, 160],
+      "parameters": {
+        "operation": "update",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Quotes_Intake",
+        "recordId": "={{ $json.airtable_record_id }}",
+        "fields": {
+          "Nudge Count": "={{ $json.nudge_count + 1 }}",
+          "Last Nudge At": "={{ new Date().toISOString() }}",
+          "Magic Link Sent": true,
+          "Magic Link URL": "={{ $json.magic_link }}"
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Increment nudge count and record last nudge timestamp"
+    },
+    {
+      "id": "9",
+      "name": "Airtable Create Nudge Log",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [1780, 320],
+      "parameters": {
+        "operation": "create",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Nudge_Logs",
+        "fields": {
+          "Client": ["={{ $json.client_record_id }}"],
+          "Quote": ["={{ $json.airtable_record_id }}"],
+          "Nudge Type": "Document",
+          "Channel": "WhatsApp",
+          "Message Body": "Nudge sent with Magic Link",
+          "Magic Link Included": true,
+          "Response Received": false,
+          "Escalated": false
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Log nudge event for audit trail"
+    },
+    {
+      "id": "10",
+      "name": "IF Day 7 Escalation",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1120, 400],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.should_escalate }}",
+              "operation": "isTrue"
+            }
+          ]
+        }
+      },
+      "notes": "Check if corporate quote reached day 7 without response"
+    },
+    {
+      "id": "11",
+      "name": "Gmail Draft Escalation",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 1,
+      "position": [1340, 480],
+      "parameters": {
+        "to": "={{ $json.decision_maker_email }}",
+        "subject": "URGENT: Insurance renewal decision needed - {{ $json.client_name }} - {{ $json.policy_number }}",
+        "body": "Dear {{ $json.decision_maker_name }},\n\nThis is an automated escalation from {{ $json.brokerage_name }} regarding {{ $json.client_name }}'s {{ $json.policy_type }} insurance policy ({{ $json.policy_number }}).\n\nThe policy renews in {{ $json.days_to_renewal }} days. The client has not responded to automated WhatsApp nudges for 7 days. Bot messages have been halted.\n\nClient details:\n- Name: {{ $json.client_name }}\n- Role: {{ $json.client_role }}\n- Company: {{ $json.client_company }}\n- Phone: {{ $json.client_phone }}\n- Email: {{ $json.client_email }}\n- Policy: {{ $json.policy_number }}\n- Premium: KES {{ $json.premium_amount }}\n- Renewal Date: {{ $json.renewal_date }}\n- Last Nudge: {{ $json.last_nudge_at }}\n\nPlease review and send when ready.\n\n--- {{ $json.brokerage_name }} Insurance Automation System",
+        "bodyType": "html"
+      },
+      "credentials": {
+        "gmailOAuth2": "gmail-credential-id"
+      },
+      "notes": "Create personalized Gmail draft to HR/CEO decision-maker (draft only, no auto-send)"
+    },
+    {
+      "id": "12",
+      "name": "Airtable Log Escalation",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [1560, 480],
+      "parameters": {
+        "operation": "create",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Nudge_Logs",
+        "fields": {
+          "Client": ["={{ $json.client_record_id }}"],
+          "Quote": ["={{ $json.airtable_record_id }}"],
+          "Nudge Type": "Escalation",
+          "Channel": "Email",
+          "Message Body": "Gmail draft created for executive escalation",
+          "Magic Link Included": false,
+          "Response Received": false,
+          "Escalated": true
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Log escalation event with flag = true"
+    },
+    {
+      "id": "13",
+      "name": "Code Halt Bot Messages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1340, 640],
+      "parameters": {
+        "jsCode": "return [{ json: { halt_nudges: true, airtable_record_id: $json.airtable_record_id, reason: 'day_7_escalation' } }];"
+      },
+      "notes": "Signal to halt all future automated nudges for this record"
+    },
+    {
+      "id": "14",
+      "name": "Airtable Update Halt Flag",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [1560, 640],
+      "parameters": {
+        "operation": "update",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Quotes_Intake",
+        "recordId": "={{ $json.airtable_record_id }}",
+        "fields": {
+          "Document Status": "Escalation Pending",
+          "Nudge Count": "={{ $json.nudge_count }}"
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Mark record as escalation pending to stop further nudges"
+    }
+  ],
+  "connections": {
+    "1": {
+      "main": [
+        [
+          {
+            "node": "2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2": {
+      "main": [
+        [
+          {
+            "node": "3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "3": {
+      "main": [
+        [
+          {
+            "node": "4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "4": {
+      "main": [
+        [
+          {
+            "node": "5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5": {
+      "main": [
+        [
+          {
+            "node": "6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "10",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "6": {
+      "main": [
+        [
+          {
+            "node": "7",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "7": {
+      "main": [
+        [
+          {
+            "node": "8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "8": {
+      "main": [
+        [
+          {
+            "node": "9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9": {
+      "main": [
+        []
+      ]
+    },
+    "10": {
+      "main": [
+        [
+          {
+            "node": "11",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "13",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "11": {
+      "main": [
+        [
+          {
+            "node": "12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12": {
+      "main": [
+        []
+      ]
+    },
+    "13": {
+      "main": [
+        [
+          {
+            "node": "14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "14": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "timeout": 300
+  },
+  "id": "w2-autonomous-nudge-loop",
+  "tags": ["insurance", "nudge", "schedule", "whatsapp"]
+}

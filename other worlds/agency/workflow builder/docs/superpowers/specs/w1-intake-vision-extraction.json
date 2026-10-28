@@ -1,0 +1,534 @@
+{
+  "name": "W1 - Intake & Vision Extraction",
+  "nodes": [
+    {
+      "id": "1",
+      "name": "WhatsApp Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp-intake",
+        "responseMode": "lastNode"
+      },
+      "webhookId": "whatsapp-intake-webhook",
+      "notes": "Receives incoming WhatsApp media (images, PDFs, voice notes) via Twilio webhook"
+    },
+    {
+      "id": "2",
+      "name": "IF Media Type",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [460, 300],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{ $json.body.MediaContentType0 }}",
+              "operation": "startsWith",
+              "value2": "audio"
+            }
+          ]
+        }
+      },
+      "notes": "Route voice notes to Whisper, images/PDFs to GPT-4o Vision"
+    },
+    {
+      "id": "3",
+      "name": "Whisper Transcription",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [700, 200],
+      "parameters": {
+        "operation": "transcribe",
+        "model": "whisper-1",
+        "responseFormat": "json"
+      },
+      "credentials": {
+        "openAiApi": "openai-credential-id"
+      },
+      "notes": "Transcribe voice notes to text for dependent census extraction"
+    },
+    {
+      "id": "4",
+      "name": "Set Census JSON (Voice)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 1,
+      "position": [920, 200],
+      "parameters": {
+        "keepOnlySet": true,
+        "values": [
+          {
+            "name": "document_type",
+            "value": "dependent_census"
+          },
+          {
+            "name": "source",
+            "value": "whisper_transcription"
+          },
+          {
+            "name": "raw_text",
+            "value": "={{ $json.text }}"
+          }
+        ],
+        "options": {}
+      },
+      "notes": "Structure Whisper transcript into census JSON fields"
+    },
+    {
+      "id": "5",
+      "name": "GPT-4o Vision Parser",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1,
+      "position": [700, 400],
+      "parameters": {
+        "operation": "chat",
+        "model": "gpt-4o",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a Kenyan insurance KYC extraction engine. Extract fields from ID cards, KRA PIN certificates, motor logbooks, and dependent census forms. Output STRICT JSON only. No markdown fences. Schema: {document_type, fields:{id_number, kra_pin, full_name, vehicle_registration, chassis_number, make_model, dependent_name, dependent_dob, dependent_relationship}, confidence, is_blurry, is_readable}. Rules: confidence < 80 => is_readable false. Blurry/unreadable => is_readable false, confidence 0. Null preferred over guessing."
+          },
+          {
+            "role": "user",
+            "content": "={{ $json.body.MediaUrl0 }}"
+          }
+        ],
+        "temperature": 0,
+        "maxTokens": 1000
+      },
+      "credentials": {
+        "openAiApi": "openai-credential-id"
+      },
+      "notes": "Vision OCR with strict JSON schema output for KYC document extraction"
+    },
+    {
+      "id": "6",
+      "name": "IF Confidence Gate",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [920, 400],
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.confidence }}",
+              "operation": "lessThan",
+              "value2": 80
+            }
+          ]
+        }
+      },
+      "notes": "Quality gate: blurry or low-confidence images need re-ask"
+    },
+    {
+      "id": "7",
+      "name": "IF Strike Count < 2",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1140, 340],
+      "parameters": {
+        "conditions": {
+          "number": [
+            {
+              "value1": "={{ $json.ocr_strike_count }}",
+              "operation": "lessThan",
+              "value2": 2
+            }
+          ]
+        }
+      },
+      "notes": "2-Strike OCR Fallback: stop re-asking after 2 strikes"
+    },
+    {
+      "id": "8",
+      "name": "WhatsApp Re-ask Photo",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [1360, 280],
+      "parameters": {
+        "to": "={{ $json.body.From }}",
+        "from": "={{ $json.twilio_whatsapp_number }}",
+        "body": "The photo you sent is blurry or unreadable. Please upload a clearer image of your {{ $json.missing_documents[0] }} so we can process your application."
+      },
+      "credentials": {
+        "twilioApi": "twilio-credential-id"
+      },
+      "notes": "Ask client for clearer photo when OCR confidence is low"
+    },
+    {
+      "id": "9",
+      "name": "Airtable Update Strike Count",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [1360, 420],
+      "parameters": {
+        "operation": "update",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Quotes_Intake",
+        "recordId": "={{ $json.airtable_record_id }}",
+        "fields": {
+          "OCR Strike Count": "={{ $json.ocr_strike_count + 1 }}",
+          "Document Status": "In Progress"
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Increment OCR strike count on blurry image re-ask"
+    },
+    {
+      "id": "10",
+      "name": "Airtable Update Extracted KYC",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [1140, 480],
+      "parameters": {
+        "operation": "create",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Extracted_KYC",
+        "fields": {
+          "Client": ["={{ $json.client_record_id }}"],
+          "Quote": ["={{ $json.airtable_record_id }}"],
+          "Document Type": "={{ $json.document_type }}",
+          "Source File URL": "={{ $json.body.MediaUrl0 }}",
+          "Extracted Data": "={{ JSON.stringify($json.fields) }}",
+          "Confidence Score": "={{ $json.confidence }}",
+          "Verified": false
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Save extracted KYC data to Airtable (pass branch)"
+    },
+    {
+      "id": "11",
+      "name": "Code Document Completeness",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1360, 620],
+      "parameters": {
+        "jsCode": "const required = $json.required_documents || [];\nconst collected = $json.collected_documents || [];\nconst missing = required.filter(d => !collected.includes(d));\nconst complete = missing.length === 0;\nconst pct = required.length ? Math.round((collected.length / required.length) * 100) : 0;\nreturn [{ json: { missing_documents: missing, completion_pct: pct, is_100_percent_complete: complete, all_required: required, all_collected: collected } }];"
+      },
+      "notes": "Check if all required documents are collected (100% threshold)"
+    },
+    {
+      "id": "12",
+      "name": "IF 100% Complete",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [1580, 620],
+      "parameters": {
+        "conditions": {
+          "boolean": [
+            {
+              "value1": "={{ $json.is_100_percent_complete }}",
+              "operation": "isTrue"
+            }
+          ]
+        }
+      },
+      "notes": "Branch: all documents collected vs still missing documents"
+    },
+    {
+      "id": "13",
+      "name": "Code Auto-Kill Nudges",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [1800, 540],
+      "parameters": {
+        "jsCode": "const recordId = $json.airtable_record_id;\nconst clientId = $json.client_record_id;\nreturn [{ json: { action: 'KILL_NUDGES', airtable_record_id: recordId, client_record_id: clientId, reason: '100_percent_documents_complete', timestamp: new Date().toISOString() } }];"
+      },
+      "notes": "Build payload to kill all W2 nudges for this record"
+    },
+    {
+      "id": "14",
+      "name": "Airtable Clear Missing Flags",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [2020, 540],
+      "parameters": {
+        "operation": "update",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Quotes_Intake",
+        "recordId": "={{ $json.airtable_record_id }}",
+        "fields": {
+          "Document Status": "Complete",
+          "KYC Complete": true,
+          "Missing Documents": []
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Clear missing document flags at 100% completion"
+    },
+    {
+      "id": "15",
+      "name": "Webhook Call W4",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [2240, 540],
+      "parameters": {
+        "httpMethod": "POST",
+        "url": "https://your-n8n-instance/webhook/underwriter-brief",
+        "bodyParametersJson": {
+          "client_record_id": "={{ $json.client_record_id }}",
+          "airtable_record_id": "={{ $json.airtable_record_id }}",
+          "airtable_base_id": "={{ $json.airtable_base_id }}"
+        },
+        "responseMode": "onReceived",
+        "timeout": 30
+      },
+      "notes": "Trigger W4 Underwriter Brief generator at 100% completion"
+    },
+    {
+      "id": "16",
+      "name": "WhatsApp Manual Verification Alert",
+      "type": "n8n-nodes-base.twilio",
+      "typeVersion": 1,
+      "position": [1360, 560],
+      "parameters": {
+        "to": "={{ $json.body.From }}",
+        "from": "={{ $json.twilio_whatsapp_number }}",
+        "body": "We've reviewed your documents twice and need manual verification. Please visit our office or re-upload clearer documents. Your broker will contact you shortly."
+      },
+      "credentials": {
+        "twilioApi": "twilio-credential-id"
+      },
+      "notes": "2-Strike exhausted: alert client to manual verification"
+    },
+    {
+      "id": "17",
+      "name": "Airtable Mark Manual Verification",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 1,
+      "position": [1360, 700],
+      "parameters": {
+        "operation": "update",
+        "baseId": "={{ $json.airtable_base_id }}",
+        "tableId": "Quotes_Intake",
+        "recordId": "={{ $json.airtable_record_id }}",
+        "fields": {
+          "Document Status": "Requires Manual Verification",
+          "OCR Strike Count": 2
+        }
+      },
+      "credentials": {
+        "airtableApi": "airtable-credential-id"
+      },
+      "notes": "Flag record for broker review in Softr dashboard"
+    }
+  ],
+  "connections": {
+    "1": {
+      "main": [
+        [
+          {
+            "node": "2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "2": {
+      "main": [
+        [
+          {
+            "node": "3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "5",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "3": {
+      "main": [
+        [
+          {
+            "node": "4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "4": {
+      "main": [
+        [
+          {
+            "node": "10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "5": {
+      "main": [
+        [
+          {
+            "node": "6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "6": {
+      "main": [
+        [
+          {
+            "node": "7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "10",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "7": {
+      "main": [
+        [
+          {
+            "node": "8",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "16",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "8": {
+      "main": [
+        [
+          {
+            "node": "9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "9": {
+      "main": [
+        []
+      ]
+    },
+    "10": {
+      "main": [
+        [
+          {
+            "node": "11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "11": {
+      "main": [
+        [
+          {
+            "node": "12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "12": {
+      "main": [
+        [
+          {
+            "node": "13",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "11",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "13": {
+      "main": [
+        [
+          {
+            "node": "14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "14": {
+      "main": [
+        [
+          {
+            "node": "15",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "15": {
+      "main": [
+        []
+      ]
+    },
+    "16": {
+      "main": [
+        [
+          {
+            "node": "17",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "17": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true,
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "timeout": 300
+  },
+  "id": "w1-intake-vision-extraction",
+  "tags": ["insurance", "intake", "vision", "whatsapp"]
+}
