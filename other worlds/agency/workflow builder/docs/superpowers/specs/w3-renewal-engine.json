@@ -371,6 +371,20 @@
         "airtableApi": "OrVifsbEHMS7loGO"
       },
       "notes": "Update renewal stage after sending reminder"
+    },
+    {
+      "id": "19",
+      "name": "M-Pesa OAuth Token",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 1,
+      "position": [672, 192],
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.safaricom.co.ke/oauth/v1/generate?grant_type=client_credentials",
+        "authentication": "none",
+        "options": {}
+      },
+      "notes": "Fetch M-Pesa OAuth access token using consumer key and secret"
     }
   ],
   "connections": {
@@ -477,7 +491,7 @@
       "main": [
         [
           {
-            "node": "9",
+            "node": "19",
             "type": "main",
             "index": 0
           }
@@ -575,6 +589,17 @@
     "18": {
       "main": [
         []
+      ]
+    },
+    "19": {
+      "main": [
+        [
+          {
+            "node": "9",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     }
   },
