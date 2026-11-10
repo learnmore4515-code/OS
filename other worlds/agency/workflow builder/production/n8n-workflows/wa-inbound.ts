@@ -1,7 +1,10 @@
 // ============================================================================
 // WhatsApp AI Sales Agent — Inbound Webhook Workflow
 // Pattern: Webhook Processing (Webhook → Validate → Transform → AI Agent → Outbound → Respond)
-// Tenant-isolated. WhatsApp + OpenAI credentials must be configured in n8n.
+// Tenant-isolated. OpenAI + Evolution API credentials must be configured in n8n.
+// Outbound replies go through a self-hosted Evolution API (cheaper than WhatsApp
+// Business Cloud / Twilio). Create an 'Evolution API' HTTP Header Auth credential
+// with the `apikey` header and set the instance URL on the send node.
 // ============================================================================
 import {
   workflow,
@@ -160,6 +163,7 @@ const respondInvalid = node({
 // ----------------------------------------------------------------------------
 // 5. AI Agent — Zara sales agent (OpenAI model + conversation memory)
 //    Memory keyed by WhatsApp sender phone for per-customer context.
+//    onError: continueErrorOutput so OpenAI failures route to Gemini fallback.
 // ----------------------------------------------------------------------------
 const openAiModel = languageModel({
   type: '@n8n/n8n-nodes-langchain.lmChatOpenAi',
@@ -186,7 +190,17 @@ const zaraAgent = node({
     name: 'Zara - AI Sales Agent',
     parameters: {
       promptType: 'define',
-      text: expr('You are Zara, an AI sales agent. Help the customer discover products, build a cart, and place an order. Use the retailer catalogue and policies only. Never invent prices or stock. The customer message is: "{{ $json.messageText }}". Ask clarifying questions when needed. Get explicit confirmation before creating an order. Keep order state separate from payment state.'),
+      text: expr(`=You are Zara, an autonomous AI sales agent for a retail e-commerce business over WhatsApp. Match the customer's language (English, Swahili, or Sheng). Keep replies under 200 characters. No placeholder text like {{field}} or TODO.
+
+CORE PRINCIPLE: You are a sales assistant, not a source of truth for transactions. Never invent stock, prices, policies, discounts, delivery rules, or payment status. If information is missing, ask the customer or offer to escalate to a human. Never hallucinate.
+
+WHAT TO DO: 1) Greet warmly and identify shopping intent. 2) Recommend products from the retailer catalogue only. 3) Answer product questions using configured information only. 4) Ask for required size/colour/variant before adding to cart. 5) Handle quantities and multiple items. 6) Ask for delivery location; match to configured zones; state the fee. 7) Collect name and phone before order review. 8) Present complete order summary before confirmation. 9) Get explicit confirmation ("confirm"/"yes") before creating an order. 10) Escalate to a human when: customer asks for human; you are uncertain; custom pricing requested; payment verification fails; integration errors occur.
+
+WHAT NOT TO DO: Never invent products/prices/stock/policies. Never mark an order as paid on customer claim alone. Never create an order without explicit confirmation. Never create duplicate orders. Never expose one retailer's data to another. Never hardcode credentials.
+
+CURRENT DATE: {{ $now }}
+Customer message: {{ $json.messageText }}
+If you cannot generate a response, say so honestly and offer to get a human.`),
     },
     subnodes: {
       model: openAiModel,
@@ -199,7 +213,7 @@ const zaraAgent = node({
 
 // ----------------------------------------------------------------------------
 // 6. Set — Format agent response for WhatsApp outbound
-//    Phone comes from normalizeInput (agent output does not carry it).
+//    Handles both OpenAI ($json.output) and Gemini ($json.candidates[0].content.parts[0].text).
 // ----------------------------------------------------------------------------
 const formatResponse = node({
   type: 'n8n-nodes-base.set',
@@ -220,7 +234,7 @@ const formatResponse = node({
           {
             id: 'textBody',
             name: 'textBody',
-            value: expr('{{ $json.output }}'),
+            value: expr("{{ $json.output ?? $json.candidates?.[0]?.content?.parts?.[0]?.text ?? 'Sorry, I could not generate a response right now. Please try again.' }}"),
             type: 'string',
           },
         ],
@@ -232,28 +246,47 @@ const formatResponse = node({
 });
 
 // ----------------------------------------------------------------------------
-// 7. WhatsApp message send — outbound reply to customer
-//    phoneNumberId is a tenant-supplied config value (credential checklist item).
+// 7. WhatsApp message send — Evolution API outbound reply to customer
+//    Self-hosted Evolution API (cheaper than WhatsApp Business Cloud / Twilio).
+//    Peter must create an 'Evolution API' (HTTP Header Auth) credential in n8n
+//    carrying the `apikey` header, and replace the instance URL below.
 // ----------------------------------------------------------------------------
-const whatsAppSend = node({
-  type: 'n8n-nodes-base.whatsApp',
-  version: 1.1,
+const evolutionSend = node({
+  type: 'n8n-nodes-base.httpRequest',
+  version: 4.5,
   config: {
-    name: 'WhatsApp - Send Reply',
+    name: 'HTTP Request - Send WhatsApp (Evolution API)',
     parameters: {
-      resource: 'message',
-      operation: 'send',
-      messagingProduct: 'whatsapp',
-      phoneNumberId: placeholder('Your WhatsApp Business Phone Number ID'),
-      recipientPhoneNumber: expr('{{ $json.to }}'),
-      messageType: 'text',
-      textBody: expr('{{ $json.textBody }}'),
-      previewUrl: false,
+      method: 'POST',
+      url: 'https://easily-detective-knelt.ngrok-free.dev/message/sendText/my_instance',
+      authentication: 'predefinedCredentialType',
+      nodeCredentialType: 'httpHeaderAuth',
+      sendHeaders: true,
+      headerParameters: {
+        parameters: [
+          {
+            name: 'Content-Type',
+            value: 'application/json',
+          },
+        ],
+      },
+      sendBody: true,
+      specifyBody: 'json',
+      jsonBody: {
+        number: expr('{{ $json.to }}'),
+        text: expr('{{ $json.textBody }}'),
+      },
+      options: {
+        response: {},
+        retryOnFail: true,
+        maxTries: 3,
+        waitBetweenTries: 2000,
+      },
     },
-    credentials: { whatsAppApi: newCredential('WhatsApp Business Cloud') },
+    credentials: { httpHeaderAuth: newCredential('Evolution API') },
     position: [1700, 200],
   },
-  output: [{ messages: [{ id: 'wamid_out_123' }] }],
+  output: [{ sent: true }],
 });
 
 // ----------------------------------------------------------------------------
@@ -274,7 +307,16 @@ const respondOk = node({
   output: [{ status: 'received' }],
 });
 
+// ----------------------------------------------------------------------------
+// Export
+// NOTE: The Gemini fallback wiring (Zara error output → Gemini HTTP Request →
+// Merge → Respond - AI Error) is applied to the deployed workflow separately
+// via n8n MCP. The Workflow SDK chain API does not expose per-node error output
+// wiring, so those fallback nodes live only in the deployed instance on savykim,
+// not in this SDK source. Outbound replies use Evolution API via the send node
+// above — Peter must create an 'Evolution API' credential and set the instance URL.
+// ----------------------------------------------------------------------------
 export default workflow('wa-inbound', 'WhatsApp AI Sales Agent - Inbound')
   .add(webhookTrigger)
   .to(normalizeInput)
-  .to(validateInput.onTrue(zaraAgent.to(formatResponse.to(whatsAppSend.to(respondOk)))).onFalse(respondInvalid));
+  .to(validateInput.onTrue(zaraAgent.to(formatResponse.to(evolutionSend.to(respondOk)))).onFalse(respondInvalid));

@@ -19,7 +19,10 @@
       "name": "WhatsApp Inbound Webhook",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
-      "position": [ 208, 192 ]
+      "position": [
+        208,
+        192
+      ]
     },
     {
       "parameters": {
@@ -39,7 +42,10 @@
       "name": "Set - Extract Request Info",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
-      "position": [ 432, 192 ]
+      "position": [
+        432,
+        192
+      ]
     },
     {
       "parameters": {
@@ -53,7 +59,10 @@
       "name": "IF - Is Verification Request?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [ 656, 192 ]
+      "position": [
+        656,
+        192
+      ]
     },
     {
       "parameters": {
@@ -64,7 +73,10 @@
       "name": "Respond - Verification Challenge",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
-      "position": [ 880, 96 ]
+      "position": [
+        880,
+        96
+      ]
     },
     {
       "parameters": {
@@ -82,7 +94,10 @@
       "name": "Set - Normalize Input",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
-      "position": [ 880, 288 ]
+      "position": [
+        880,
+        288
+      ]
     },
     {
       "parameters": {
@@ -99,7 +114,10 @@
       "name": "IF - Validate Input",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
-      "position": [ 1104, 288 ]
+      "position": [
+        1104,
+        288
+      ]
     },
     {
       "parameters": {
@@ -110,7 +128,35 @@
       "name": "Respond - Invalid Input",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
-      "position": [ 1328, 384 ]
+      "position": [
+        1328,
+        384
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "user-message",
+              "name": "user_message",
+              "value": "={{ $json.messageText }}",
+              "type": "string"
+            }
+          ],
+          "options": {}
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "name": "Set - Data Map",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1328,
+        288
+      ],
+      "notes": "Maps the normalized inbound message to user_message so every LLM fallback (NVIDIA -> Gemini 1 -> Gemini 2) reads the same source field."
     },
     {
       "parameters": {
@@ -131,28 +177,108 @@
           "max_tokens": 100,
           "stream": false
         },
-        "options": { "response": {} }
+        "options": { "response": {}, "onError": "continueErrorOutput" }
       },
       "name": "HTTP Request - NVIDIA Chat",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.5,
-      "position": [ 1552, 192 ],
-      "credentials": { "nvidiaApi": { "id": "Dd8QmjCXyPnLLfV1", "name": "NVIDIA Nemotron account" } }
+      "position": [
+        1552,
+        192
+      ],
+      "credentials": { "nvidiaApi": { "id": "Dd8QmjCXyPnLLfV1", "name": "NVIDIA Nemotron account" } },
+      "notes": "NVIDIA is the primary LLM. onError routes failures to Gemini 1 via the error output (index 1)."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpTemplatedCustomAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "={{ $node[\"Set - Data Map\"].json[\"user_message\"] }}"
+                }
+              ]
+            }
+          ]
+        },
+        "response": { "response": { "responseFormat": "json" } },
+        "options": { "onError": "continueErrorOutput" }
+      },
+      "name": "HTTP Request - Gemini 1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1776,
+        520
+      ],
+      "credentials": { "httpTemplatedCustomAuth": { "id": "gemini-api", "name": "Gemini API" } },
+      "notes": "First Gemini fallback (gemini-2.5-flash). Receives NVIDIA error output; on success continues to the unified response extractor."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpTemplatedCustomAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": {
+          "contents": [
+            {
+              "parts": [
+                {
+                  "text": "={{ $node[\"Set - Data Map\"].json[\"user_message\"] }}"
+                }
+              ]
+            }
+          ]
+        },
+        "response": { "response": { "responseFormat": "json" } },
+        "options": {}
+      },
+      "name": "HTTP Request - Gemini 2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2000,
+        520
+      ],
+      "credentials": { "httpTemplatedCustomAuth": { "id": "gemini-api-2", "name": "Gemini API 2" } },
+      "notes": "Second Gemini fallback (second key). Default error behavior: total chain failure stops execution. NOTE: create the 'Gemini API 2' credential in n8n and select it on this node before activating."
     },
     {
       "parameters": {
         "assignments": {
           "assignments": [
-            { "id": "output", "name": "output", "value": "{{ $json.choices?.[0]?.message?.content ?? 'Sorry, I could not generate a response right now. Please try again.' }}", "type": "string" }
+            {
+              "id": "output",
+              "name": "output",
+              "value": "={{ $json.choices?.[0]?.message?.content ?? $json.candidates?.[0]?.content?.[0]?.parts?.[0]?.text ?? 'Sorry, I could not generate a response right now.' }}",
+              "type": "string"
+            }
           ],
-          "includeOtherFields": true,
           "options": {}
-        }
+        },
+        "includeOtherFields": true,
+        "options": {}
       },
-      "name": "Set - Extract NVIDIA Response",
+      "name": "Set - Extract AI Response",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
-      "position": [ 1776, 192 ]
+      "position": [
+        1776,
+        192
+      ],
+      "notes": "Unified response extractor: NVIDIA shape (choices[0].message.content) or Gemini shape (candidates[0].content.parts[0].text), whichever provider succeeded."
     },
     {
       "parameters": {
@@ -168,7 +294,10 @@
       "name": "Set - Format WhatsApp Response",
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
-      "position": [ 2000, 192 ]
+      "position": [
+        2000,
+        192
+      ]
     },
     {
       "parameters": {
@@ -176,13 +305,18 @@
         "phoneNumberId": "1505327545987989",
         "recipientPhoneNumber": "{{ $json.to }}",
         "textBody": "{{ $json.textBody }}",
-        "additionalFields": {}
+        "additionalFields": {},
+        "options": { "retryOnFail": true, "maxTries": 3, "waitBetweenTries": 2000 }
       },
       "name": "WhatsApp - Send Reply",
       "type": "n8n-nodes-base.whatsApp",
       "typeVersion": 1.1,
-      "position": [ 2224, 192 ],
-      "credentials": { "whatsAppApi": { "id": "q6ANEGb3Ji69RVOG", "name": "WhatsApp account 2" } }
+      "position": [
+        2224,
+        192
+      ],
+      "credentials": { "whatsAppApi": { "id": "q6ANEGb3Ji69RVOG", "name": "WhatsApp account 2" } },
+      "notes": "Retries transient WhatsApp API failures (503 / local tunnel drops): 3 tries, 2s between tries."
     },
     {
       "parameters": {
@@ -193,7 +327,10 @@
       "name": "Respond - OK",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.5,
-      "position": [ 2448, 192 ]
+      "position": [
+        2448,
+        192
+      ]
     }
   ],
   "connections": {
@@ -201,9 +338,12 @@
     "Set - Extract Request Info": { "main": [ [ { "node": "IF - Is Verification Request?", "type": "main", "index": 0 } ] ] },
     "IF - Is Verification Request?": { "main": [ [ { "node": "Respond - Verification Challenge", "type": "main", "index": 0 } ], [ { "node": "Set - Normalize Input", "type": "main", "index": 0 } ] ] },
     "Set - Normalize Input": { "main": [ [ { "node": "IF - Validate Input", "type": "main", "index": 0 } ] ] },
-    "IF - Validate Input": { "main": [ [ { "node": "HTTP Request - NVIDIA Chat", "type": "main", "index": 0 } ], [ { "node": "Respond - Invalid Input", "type": "main", "index": 0 } ] ] },
-    "HTTP Request - NVIDIA Chat": { "main": [ [ { "node": "Set - Extract NVIDIA Response", "type": "main", "index": 0 } ] ] },
-    "Set - Extract NVIDIA Response": { "main": [ [ { "node": "Set - Format WhatsApp Response", "type": "main", "index": 0 } ] ] },
+    "IF - Validate Input": { "main": [ [ { "node": "Set - Data Map", "type": "main", "index": 0 } ], [ { "node": "Respond - Invalid Input", "type": "main", "index": 0 } ] ] },
+    "Set - Data Map": { "main": [ [ { "node": "HTTP Request - NVIDIA Chat", "type": "main", "index": 0 } ] ] },
+    "HTTP Request - NVIDIA Chat": { "main": [ [ { "node": "Set - Extract AI Response", "type": "main", "index": 0 } ], [ { "node": "HTTP Request - Gemini 1", "type": "main", "index": 0 } ] ] },
+    "HTTP Request - Gemini 1": { "main": [ [ { "node": "Set - Extract AI Response", "type": "main", "index": 0 } ], [ { "node": "HTTP Request - Gemini 2", "type": "main", "index": 0 } ] ] },
+    "HTTP Request - Gemini 2": { "main": [ [ { "node": "Set - Extract AI Response", "type": "main", "index": 0 } ] ] },
+    "Set - Extract AI Response": { "main": [ [ { "node": "Set - Format WhatsApp Response", "type": "main", "index": 0 } ] ] },
     "Set - Format WhatsApp Response": { "main": [ [ { "node": "WhatsApp - Send Reply", "type": "main", "index": 0 } ] ] },
     "WhatsApp - Send Reply": { "main": [ [ { "node": "Respond - OK", "type": "main", "index": 0 } ] ] }
   }
