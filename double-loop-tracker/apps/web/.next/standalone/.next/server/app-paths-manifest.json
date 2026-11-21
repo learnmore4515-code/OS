@@ -1,0 +1,18 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/api/cron/process-email-queue/route": "app/api/cron/process-email-queue/route.js",
+  "/api/cron/process-reminders/route": "app/api/cron/process-reminders/route.js",
+  "/api/deals/[id]/route": "app/api/deals/[id]/route.js",
+  "/api/deals/route": "app/api/deals/route.js",
+  "/api/documents/route": "app/api/documents/route.js",
+  "/api/firms/reminder-config/route": "app/api/firms/reminder-config/route.js",
+  "/api/portal/access/route": "app/api/portal/access/route.js",
+  "/api/nudges/route": "app/api/nudges/route.js",
+  "/api/webhooks/resend/route": "app/api/webhooks/resend/route.js",
+  "/auth/callback/page": "app/auth/callback/page.js",
+  "/auth/signin/page": "app/auth/signin/page.js",
+  "/page": "app/page.js",
+  "/portal/access/page": "app/portal/access/page.js",
+  "/portal/page": "app/portal/page.js",
+  "/dashboard/page": "app/dashboard/page.js"
+}
