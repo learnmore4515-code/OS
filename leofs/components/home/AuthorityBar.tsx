@@ -1,17 +1,35 @@
-const bottlenecks = [
-  { title: "Information arrives in pieces", body: "Documents, forms and messages land across inboxes and tools. People spend time collecting, checking and re-entering information before work can begin." },
-  { title: "Work waits between handoffs", body: "Approvals, reviews and follow-ups depend on someone remembering the next step. Queues grow and ownership becomes difficult to see." },
-  { title: "Systems do not talk", body: "Teams move data between disconnected applications, reconcile records manually and rebuild the same context in several places." },
+const frictionPoints = [
+  { number: "01", title: "Document chasing", description: "Knowing what is missing, reminding the right person and checking what has arrived." },
+  { number: "02", title: "Repeated data entry", description: "Moving the same information between forms, email, spreadsheets and business systems." },
+  { number: "03", title: "Approvals and handoffs", description: "Keeping requests moving when the next step depends on someone remembering to act." },
+  { number: "04", title: "Disconnected tools", description: "Making different applications share the information needed to complete the work." },
 ];
-const fitSignals = ["Repeated manual coordination", "High-volume document handling", "Approval and follow-up bottlenecks", "Disconnected business systems"];
+
 export function AuthorityBar() {
-  return <section className="border-y border-border/70 bg-card/55 py-20" aria-labelledby="authority-heading">
-    <div className="container-custom">
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-start">
-        <div><div className="section-kicker">The operational problem</div><h2 id="authority-heading" className="mt-6 section-title max-w-xl">The cost is rarely one task. It is the manual work connecting every task.</h2><p className="mt-6 section-body max-w-xl">When information, decisions and updates move through people instead of a dependable process, routine work becomes slow, difficult to track and expensive to repeat.</p></div>
-        <div className="grid gap-4 sm:grid-cols-3">{bottlenecks.map((item) => <article key={item.title} className="premium-surface p-6"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">Common friction</p><h3 className="mt-4 font-heading text-2xl text-foreground">{item.title}</h3><p className="mt-4 text-sm leading-relaxed text-muted-foreground">{item.body}</p></article>)}</div>
+  return (
+    <section className="border-b border-border bg-background py-16 sm:py-20" aria-labelledby="friction-heading">
+      <div className="container-custom">
+        <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-16">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Where we start</p>
+            <h2 id="friction-heading" className="mt-5 max-w-lg font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              We remove the manual work between one step and the next.
+            </h2>
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
+              The first conversation is about the process that keeps getting stuck, not which AI tool to buy.
+            </p>
+          </div>
+          <div className="grid gap-x-8 sm:grid-cols-2">
+            {frictionPoints.map((point) => (
+              <article key={point.number} className="border-t border-border py-5">
+                <p className="text-xs font-semibold tabular-nums text-accent">{point.number}</p>
+                <h3 className="mt-3 font-heading text-2xl font-semibold text-foreground">{point.title}</h3>
+                <p className="mt-2 max-w-sm text-sm leading-relaxed text-muted-foreground">{point.description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
       </div>
-      <div className="mt-10 premium-surface flex flex-col gap-6 p-6 lg:px-8"><div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Where automation may help</p><p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">We start with the operating process, then decide whether orchestration, integration, document intelligence or a simpler process change is the right intervention.</p></div><div className="flex flex-wrap gap-2.5">{fitSignals.map((signal) => <span key={signal} className="rounded-full border border-border/80 bg-background/70 px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-foreground/72">{signal}</span>)}</div></div>
-    </div>
-  </section>;
+    </section>
+  );
 }

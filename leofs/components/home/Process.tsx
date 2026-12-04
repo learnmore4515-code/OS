@@ -1,17 +1,37 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-const steps = [
-  { number: "01", title: "Understand the operation", description: "Map the process as it actually runs: people, systems, inputs, handoffs, exceptions and the cost of the current way of working.", deliverables: ["Workflow map", "Bottleneck analysis", "Success criteria"] },
-  { number: "02", title: "Design the system", description: "Define the triggers, orchestration, integrations, data handling, human approvals and failure paths before choosing the implementation.", deliverables: ["System architecture", "Integration plan", "Risk and control design"] },
-  { number: "03", title: "Build and validate", description: "Implement the workflow against real operating scenarios, test exceptions and confirm that the system behaves as expected.", deliverables: ["Working automation", "Test evidence", "Operational handover"] },
-  { number: "04", title: "Operate and improve", description: "Make execution observable with logs, alerts and recovery procedures, then improve the system as the operation changes.", deliverables: ["Runbook", "Monitoring", "Improvement plan"] },
+
+const stages = [
+  { number: "01", title: "Map the actual process", body: "We identify what starts the work, who touches it, which tools are involved and where it currently waits." },
+  { number: "02", title: "Design the workflow", body: "We define the triggers, data checks, business rules, integrations, approvals and exception paths before building." },
+  { number: "03", title: "Build and test", body: "We connect the systems, test realistic scenarios and verify what happens when information is missing or a step fails." },
+  { number: "04", title: "Hand over and support", body: "Your team receives a working process, operating notes and visibility into execution. Ongoing support is scoped separately." },
 ];
+
 export function Process() {
-  return <section id="how-i-work" className="section-padding bg-muted/30" aria-labelledby="process-heading">
-    <div className="container-custom">
-      <div className="max-w-3xl"><div className="section-kicker">How we work</div><h2 id="process-heading" className="mt-6 section-title">From operational problem to a system your team can rely on.</h2><p className="mt-6 max-w-2xl section-body">We begin with the workflow, not a preferred tool or an AI feature. The solution is designed around the business process and the conditions it has to handle.</p></div>
-      <div className="mt-14 grid gap-5 lg:grid-cols-4">{steps.map((step) => <article key={step.number} className="premium-surface flex h-full flex-col p-6"><div className="flex items-center justify-between border-b border-border/70 pb-5"><span className="font-heading text-4xl text-foreground">{step.number}</span><span className="text-[0.65rem] font-semibold uppercase tracking-[0.15em] text-muted-foreground">Stage</span></div><h3 className="mt-6 font-heading text-2xl leading-tight text-foreground">{step.title}</h3><p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{step.description}</p><ul className="mt-6 space-y-2 border-t border-border/70 pt-5">{step.deliverables.map((item) => <li key={item} className="text-xs text-foreground/70">• {item}</li>)}</ul></article>)}</div>
-      <div className="mt-10 flex flex-col gap-3 rounded-[1.5rem] border border-border/75 bg-background/80 px-6 py-6 sm:flex-row sm:items-center sm:justify-between lg:px-8"><div><p className="text-sm font-medium text-foreground">The first conversation is about the workflow, not the tool.</p><p className="mt-2 text-sm leading-relaxed text-muted-foreground">That keeps the work practical and tied to the real operating problem.</p></div><Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.14em] text-accent hover:text-accent/80">Start a conversation <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link></div>
-    </div>
-  </section>;
+  return (
+    <section id="how-i-work" className="border-y border-border bg-muted/60 py-20 sm:py-24" aria-labelledby="process-heading">
+      <div className="container-custom">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">How an engagement works</p>
+          <h2 id="process-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+            Understand it. Engineer it. Prove it works.
+          </h2>
+        </div>
+        <div className="mt-12 grid gap-0 border-y border-border sm:grid-cols-2 lg:grid-cols-4">
+          {stages.map((stage) => (
+            <article key={stage.number} className="border-b border-border py-6 sm:px-5 sm:odd:border-r lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0">
+              <p className="text-xs font-semibold tabular-nums text-accent">{stage.number}</p>
+              <h3 className="mt-4 font-heading text-xl font-semibold text-foreground">{stage.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{stage.body}</p>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8">
+          <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex items-center border-b border-accent pb-1 text-sm font-semibold text-foreground transition-colors hover:text-accent">
+            Talk through one workflow <span className="ml-2" aria-hidden="true">↗</span>
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
 }
