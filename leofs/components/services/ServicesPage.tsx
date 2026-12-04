@@ -95,28 +95,30 @@ export function ServicesPage() {
           </div>
           <div className="mt-12 border-t border-border">
             {capabilities.map((capability) => (
-              <article key={capability.number} className="grid gap-5 border-b border-border py-9 lg:grid-cols-[3rem_0.8fr_1fr_1fr] lg:gap-8 lg:py-10">
+              <article key={capability.number} className="grid gap-5 border-b border-border py-9 lg:grid-cols-[3rem_1fr_2fr] lg:gap-8 lg:py-10">
                 <p className="text-sm font-semibold tabular-nums text-accent">{capability.number}</p>
                 <div>
                   <h3 className="font-heading text-2xl font-semibold leading-snug text-foreground">{capability.title}</h3>
                   <Link href="/workflows" className="mt-4 inline-flex items-center border-b border-accent pb-1 text-sm font-semibold text-accent hover:text-foreground">See example flows <span className="ml-2" aria-hidden="true">&#8599;</span></Link>
                 </div>
                 <div>
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">The business problem</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{capability.problem}</p>
-                </div>
-                <div>
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">What we engineer</p>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground/80">{capability.system}</p>
-                </div>
-                <div>
-                  <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Intended outcome</p>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{capability.outcome}</p>
-                  <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4">
-                    {capability.parts.map((part) => (
-                      <li key={part} className="text-xs text-muted-foreground">{part}</li>
-                    ))}
-                  </ul>
+                  <div>
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">The business problem</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{capability.problem}</p>
+                  </div>
+                  <div className="mt-6">
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">What we engineer</p>
+                    <p className="mt-2 text-sm leading-relaxed text-foreground/80">{capability.system}</p>
+                  </div>
+                  <div className="mt-6">
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Intended outcome</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{capability.outcome}</p>
+                    <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4">
+                      {capability.parts.map((part) => (
+                        <li key={part} className="text-xs text-muted-foreground">{part}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
               </article>
             ))}
