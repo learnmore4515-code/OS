@@ -112,7 +112,7 @@ export default function AutomationDiagnosisPage() {
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">What you get</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Process audit report</li>
-                <li>ROI model</li>
+                <li>Impact and effort assessment</li>
                 <li>Automation roadmap</li>
                 <li>Quick-win identification</li>
               </ul>
@@ -124,7 +124,7 @@ export default function AutomationDiagnosisPage() {
             <div className="space-y-4">
               <div className="border-b border-border/70 pb-4">
                 <p className="font-medium text-foreground">How long does a workflow diagnosis take?</p>
-                <p className="mt-2 text-sm text-muted-foreground">1-2 weeks. We observe your current process, interview your team, and quantify where time is lost.</p>
+                <p className="mt-2 text-sm text-muted-foreground">Timing is agreed after the workflow, stakeholders and available process information are understood.</p>
               </div>
               <div className="border-b border-border/70 pb-4">
                 <p className="font-medium text-foreground">Do I need to automate everything at once?</p>

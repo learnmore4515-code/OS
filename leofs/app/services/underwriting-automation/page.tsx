@@ -130,7 +130,7 @@ export default function UnderwritingAutomationPage() {
               </div>
               <div className="border-b border-border/70 pb-4">
                 <p className="font-medium text-foreground">How long does underwriting automation take to implement?</p>
-                <p className="mt-2 text-sm text-muted-foreground">Most teams see a working underwriting automation in 1-2 weeks. We start with a diagnosis to identify the highest-impact manual steps.</p>
+                <p className="mt-2 text-sm text-muted-foreground">Implementation timing depends on underwriting rules, existing systems, data quality and approval requirements. Scope is established before a delivery plan is agreed.</p>
               </div>
             </div>
           </div>

@@ -103,7 +103,7 @@ export default function MissingDocumentsAutomationPage() {
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Outcomes</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Faster document collection from clients</li>
-                <li>Reduced manual chasing and follow-up time</li>
+                <li>Fewer manual follow-up steps where reminders fit the process</li>
                 <li>Fewer stalled claims waiting on paperwork</li>
                 <li>Consistent, timely follow-ups</li>
                 <li>Claims processed faster with fewer delays</li>

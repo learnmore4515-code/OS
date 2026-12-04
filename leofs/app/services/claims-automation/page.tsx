@@ -122,7 +122,7 @@ export default function ClaimsAutomationPage() {
             <div className="space-y-4">
               <div className="border-b border-border/70 pb-4">
                 <p className="font-medium text-foreground">How long does claims automation take to implement?</p>
-                <p className="mt-2 text-sm text-muted-foreground">Most insurance teams see a working automation in 1-2 weeks. We start with a diagnosis to identify the highest-impact manual steps, then build and hand over.</p>
+                <p className="mt-2 text-sm text-muted-foreground">Implementation timing depends on the claims workflow, integrations, data access and approval controls. We establish scope before committing to a delivery plan.</p>
               </div>
               <div className="border-b border-border/70 pb-4">
                 <p className="font-medium text-foreground">Which claims types work best for automation?</p>
