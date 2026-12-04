@@ -25,7 +25,7 @@ export function Header() {
     if (!header) return;
     gsap.fromTo(header, { y: -18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "expo.out" });
   }, []);
-  return <header ref={headerRef} className={cn("fixed inset-x-0 top-0 z-sticky border-b border-border/70 bg-background/92 backdrop-blur-md transition-all duration-300 ease-out-expo", scrolled ? "shadow-sm" : "shadow-none")} role="banner">
+  return <header ref={headerRef} className={cn("fixed inset-x-0 top-0 z-[200] border-b border-border/70 bg-background/92 backdrop-blur-md transition-all duration-300 ease-out-expo", scrolled ? "shadow-sm" : "shadow-none")} role="banner">
     <nav className="container-custom" aria-label="Main navigation">
       <div className="flex h-[4.75rem] items-center justify-between">
         <Link href="/" className="flex items-center gap-3" aria-label="Leo Pisha Home"><span className="font-heading text-3xl font-semibold tracking-tight text-foreground">Leo Pisha</span><span className="hidden h-5 w-px bg-border sm:block" aria-hidden="true" /><span className="hidden text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-muted-foreground sm:block">Automation consultancy</span></Link>

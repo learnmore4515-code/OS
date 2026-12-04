@@ -341,7 +341,7 @@
   }
 
   .premium-grid {
-    background-image: linear-gradient(to right, rgb(166 124 54 / 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgb(166 124 54 / 0.08) 1px, transparent 1px);
+    background-image: linear-gradient(to right, rgb(111 159 190 / 0.10) 1px, transparent 1px), linear-gradient(to bottom, rgb(111 159 190 / 0.10) 1px, transparent 1px);
     background-size: 48px 48px;
   }
 }
