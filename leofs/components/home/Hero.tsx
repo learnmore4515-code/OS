@@ -9,17 +9,16 @@ const flow = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-primary pb-20 pt-32 text-on-primary sm:pt-36 lg:pb-28 lg:pt-40" aria-labelledby="hero-heading">
-      <div className="absolute inset-0 opacity-25 premium-grid" aria-hidden="true" />
+    <section className="bg-primary pb-20 pt-32 text-on-primary sm:pt-36 lg:pb-28 lg:pt-40" aria-labelledby="hero-heading">
       <div className="container-custom relative">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(350px,0.92fr)] lg:items-center">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-soft">Business operations automation</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-soft">Workflow engineering · Business automation</p>
             <h1 id="hero-heading" className="mt-7 max-w-3xl font-heading text-4xl font-semibold leading-[1.04] tracking-tight text-on-primary sm:text-5xl lg:text-[4.35rem]">
-              Stop chasing documents, updates and approvals by hand.
+              Leo Pisha builds automation systems for business operations.
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-relaxed text-on-primary/75 sm:text-xl">
-              Leo Pisha builds automation systems that collect information, check what is missing, trigger follow-ups, route approvals and keep your existing business tools in sync.
+              We design and implement the workflows that collect documents, trigger follow-ups, route approvals and connect your existing tools — so routine work stops getting stuck by hand.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex min-h-13 items-center justify-center bg-accent px-7 py-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-soft">
@@ -36,7 +35,7 @@ export function Hero() {
             </div>
           </div>
 
-          <aside className="border border-white/15 bg-[#17232D] p-6 sm:p-8" aria-label="Illustrative document follow-up workflow">
+          <aside className="border border-white/15 bg-primary p-6 sm:p-8" aria-label="Illustrative document follow-up workflow">
             <div className="flex items-start justify-between gap-4 border-b border-white/15 pb-5">
               <div>
                 <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-accent-soft">Example workflow</p>

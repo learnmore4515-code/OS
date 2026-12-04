@@ -120,7 +120,7 @@ export default function WorkflowAutomationSmallBusinessPage() {
             When automation helps — and when it does not
           </h2>
           <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
+            <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">
                 Automate when
               </h3>
@@ -131,7 +131,7 @@ export default function WorkflowAutomationSmallBusinessPage() {
                 <li>The volume pulls someone away from higher-value work.</li>
               </ul>
             </div>
-            <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
+            <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">
                 Stay manual when
               </h3>
@@ -195,12 +195,12 @@ export default function WorkflowAutomationSmallBusinessPage() {
 
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="https://calendly.com/leopishaagency/new-meeting">
-              <button className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-on-primary rounded-2xl font-medium hover:bg-primary/90 transition-colors">
+              <button className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-on-primary rounded-lg font-medium hover:bg-primary/90 transition-colors">
                 Book a Discovery Call
               </button>
             </Link>
             <Link href="/services/automation-diagnosis">
-              <button className="inline-flex items-center justify-center px-8 py-3.5 border border-border-soft rounded-2xl font-medium text-foreground hover:border-accent/50 hover:bg-accent/5 hover:text-accent transition-colors">
+              <button className="inline-flex items-center justify-center px-8 py-3.5 border border-border-soft rounded-lg font-medium text-foreground hover:border-accent/50 hover:bg-accent/5 hover:text-accent transition-colors">
                 Learn About Diagnosis
               </button>
             </Link>

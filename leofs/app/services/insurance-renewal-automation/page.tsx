@@ -75,7 +75,7 @@ export default function InsuranceRenewalAutomationPage() {
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
+            <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">The problem</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Policies lapse because renewal reminders are missed or manual</li>
@@ -86,7 +86,7 @@ export default function InsuranceRenewalAutomationPage() {
               </ul>
             </div>
 
-            <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
+            <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">What we automate</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Policy expiry date tracking and alerts</li>
@@ -99,7 +99,7 @@ export default function InsuranceRenewalAutomationPage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
+            <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Outcomes</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Higher renewal retention rates</li>
@@ -110,7 +110,7 @@ export default function InsuranceRenewalAutomationPage() {
               </ul>
             </div>
 
-            <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
+            <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Example workflow</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Policy renewal date approaches</li>
@@ -124,12 +124,12 @@ export default function InsuranceRenewalAutomationPage() {
 
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="https://calendly.com/leopishaagency/new-meeting">
-              <button className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-on-primary rounded-2xl font-medium hover:bg-primary/90 transition-colors">
+              <button className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-on-primary rounded-lg font-medium hover:bg-primary/90 transition-colors">
                 Book a Discovery Call
               </button>
             </Link>
             <Link href="/case-studies">
-              <button className="inline-flex items-center justify-center px-8 py-3.5 border border-border-soft rounded-2xl font-medium text-foreground hover:border-accent/50 hover:bg-accent/5 hover:text-accent transition-colors">
+              <button className="inline-flex items-center justify-center px-8 py-3.5 border border-border-soft rounded-lg font-medium text-foreground hover:border-accent/50 hover:bg-accent/5 hover:text-accent transition-colors">
                 View Case Studies
               </button>
             </Link>

@@ -120,16 +120,16 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
             alt=""
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/40 to-transparent" />
+          <div className="absolute inset-0 bg-primary/95" />
         </div>
 
         <div className="container-custom relative z-10 pb-16 sm:pb-24">
           <div className="max-w-4xl">
             <div data-animate="hero" className="mb-6 flex flex-wrap items-center gap-3">
-              <span className="px-4 py-1.5 rounded-full bg-accent/20 text-accent text-sm font-medium">
+              <span className="px-4 py-1.5 rounded-md bg-accent/20 text-accent text-sm font-medium">
                 {caseStudy.industry}
               </span>
-              <span className="px-4 py-1.5 rounded-full bg-white/10 text-white/80 text-sm font-medium">
+              <span className="px-4 py-1.5 rounded-md bg-white/10 text-white/80 text-sm font-medium">
                 {caseStudy.timeline}
               </span>
             </div>
@@ -173,7 +173,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
                   resultRefs.current[index] = el;
                 }}
                 key={result.label}
-                className="text-center p-6 lg:p-8 bg-card border border-border-soft rounded-2xl"
+                className="text-center p-6 lg:p-8 bg-card border border-border-soft rounded-lg"
               >
                 <div className="font-heading font-bold text-4xl sm:text-5xl lg:text-6xl text-foreground mb-3 leading-tight">
                   {result.value}
@@ -192,7 +192,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
         <div className="container-custom">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
             <div>
-              <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-sm font-medium mb-5">
+              <span className="inline-block px-4 py-1.5 rounded-md bg-accent/10 text-accent text-sm font-medium mb-5">
                 The Challenge
               </span>
               <h2 className="font-heading font-medium text-3xl sm:text-4xl text-foreground mb-6 leading-tight">
@@ -204,7 +204,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
             </div>
 
             <div>
-              <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-sm font-medium mb-5">
+              <span className="inline-block px-4 py-1.5 rounded-md bg-accent/10 text-accent text-sm font-medium mb-5">
                 The Solution
               </span>
               <h2 className="font-heading font-medium text-3xl sm:text-4xl text-foreground mb-6 leading-tight">
@@ -223,7 +223,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
         <section className="section-padding bg-background" data-approach>
           <div className="container-custom">
             <header className="max-w-2xl mx-auto text-center mb-14 lg:mb-20">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-accent/10 text-accent text-sm font-medium mb-5">
+              <span className="inline-block px-4 py-1.5 rounded-md bg-accent/10 text-accent text-sm font-medium mb-5">
                 Our Approach
               </span>
               <h2 className="font-heading font-medium text-4xl sm:text-5xl lg:text-6xl text-foreground mb-5">
@@ -236,9 +236,9 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
                 <div
                   key={index}
                   data-animate="approach"
-                  className="p-6 lg:p-8 bg-card border border-border-soft rounded-2xl opacity-0"
+                  className="p-6 lg:p-8 bg-card border border-border-soft rounded-lg opacity-0"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-5">
+                  <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center mb-5">
                     <svg className="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -267,7 +267,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
               {caseStudy.technologies.map((tech) => (
                 <span
                   key={tech}
-                  className="px-5 py-2.5 rounded-full bg-card border border-border-soft text-sm font-medium text-foreground/80 hover:border-accent/50 hover:text-accent transition-all duration-300"
+                  className="px-5 py-2.5 rounded-md bg-card border border-border-soft text-sm font-medium text-foreground/80 hover:border-accent/50 hover:text-accent transition-all duration-300"
                 >
                   {tech}
                 </span>
@@ -285,8 +285,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
               ref={testimonialRef}
               className="max-w-4xl mx-auto"
             >
-              <div className="bg-primary border border-border rounded-2xl p-8 lg:p-12 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-72 h-72 bg-accent/5 rounded-full blur-3xl" aria-hidden="true" />
+              <div className="bg-primary border border-border rounded-lg p-8 lg:p-12 relative overflow-hidden">
                 <div className="relative z-10">
                   <svg className="w-12 h-12 text-accent/30 mb-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.431.989-3.995 3.636-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.431.989-3.995 3.636-3.995 5.849h3.983v10h-9.983z"/>
@@ -298,7 +297,7 @@ export function CaseStudyDetail({ caseStudy }: CaseStudyDetailProps) {
                     <img
                       src={caseStudy.testimonial.avatar}
                       alt=""
-                      className="w-14 h-14 rounded-full object-cover border-2 border-accent/30"
+                      className="w-14 h-14 rounded-lg object-cover border-2 border-accent/30"
                     />
                     <div>
                       <p className="font-heading font-medium text-white">{caseStudy.testimonial.author}</p>

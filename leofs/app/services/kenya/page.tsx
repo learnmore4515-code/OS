@@ -86,7 +86,7 @@ export default function KenyaPage() {
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
+            <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Why Kenya-based matters</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>We understand Kenyan insurance workflows</li>
@@ -96,7 +96,7 @@ export default function KenyaPage() {
               </ul>
             </div>
 
-            <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
+            <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">What we automate</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Claims processing automation</li>
@@ -112,7 +112,7 @@ export default function KenyaPage() {
 
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="https://calendly.com/leopishaagency/new-meeting">
-              <button className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-on-primary rounded-2xl font-medium hover:bg-primary/90 transition-colors">
+              <button className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-on-primary rounded-lg font-medium hover:bg-primary/90 transition-colors">
                 Book a Discovery Call
               </button>
             </Link>
