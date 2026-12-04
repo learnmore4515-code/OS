@@ -1,31 +1,31 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
 
 @import "tailwindcss";
 
 @theme {
-  /* Colors - Premium Light with Refined Gold Accent (Apple-level) */
-  --color-primary: #151517;
-  --color-on-primary: #F7F4EE;
-  --color-secondary: #26262B;
-  --color-on-secondary: #F7F4EE;
-  --color-accent: #A67C36;
-  --color-accent-soft: #D8C08A;
-  --color-on-accent: #151517;
-  --color-background: #F5F2EC;
-  --color-foreground: #171717;
-  --color-card: #FBF8F2;
-  --color-card-foreground: #171717;
-  --color-muted: #ECE6DC;
-  --color-muted-foreground: #5B564C;
-  --color-border: #D7CDBE;
-  --color-border-soft: #E7DED2;
+  /* Charcoal, warm paper and restrained blue */
+  --color-primary: #111A22;
+  --color-on-primary: #F5F4F0;
+  --color-secondary: #202C36;
+  --color-on-secondary: #F5F4F0;
+  --color-accent: #6F9FBE;
+  --color-accent-soft: #A9C8DC;
+  --color-on-accent: #101A22;
+  --color-background: #F4F3EF;
+  --color-foreground: #17212A;
+  --color-card: #FBFAF7;
+  --color-card-foreground: #17212A;
+  --color-muted: #E8ECEE;
+  --color-muted-foreground: #58636C;
+  --color-border: #D7DEE2;
+  --color-border-soft: #E7EBED;
   --color-destructive: #B94432;
   --color-on-destructive: #FFFFFF;
-  --color-ring: #A67C36;
-  --color-ring-soft: #D8C08A;
+  --color-ring: #6F9FBE;
+  --color-ring-soft: #A9C8DC;
 
-  /* Typography - Refined Scale */
-  --font-heading: "Cormorant", serif;
+  /* Typography - contemporary technical consultancy */
+  --font-heading: "Manrope", sans-serif;
   --font-body: "Inter", sans-serif;
 
   /* Spacing Scale (8dp base) - More Breathing Room */
@@ -119,15 +119,15 @@
   }
 
   .dark {
-    --background: #101012;
-    --foreground: #F5F0E8;
-    --card: #18181B;
-    --card-foreground: #F5F0E8;
-    --muted: #1F1F24;
-    --muted-foreground: #A19B8F;
-    --border: #2E2A24;
-    --border-soft: #26231E;
-    --ring: #A67C36;
+    --background: #0D151C;
+    --foreground: #F1F4F5;
+    --card: #151F28;
+    --card-foreground: #F1F4F5;
+    --muted: #1B2731;
+    --muted-foreground: #A6B1B9;
+    --border: #2B3944;
+    --border-soft: #22313B;
+    --ring: #79A8C7;
   }
 }
 
