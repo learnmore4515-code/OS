@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Customer Operations Automation | Leo Pisha",
     description:
-      "24/7 member support automation via WhatsApp and portal. Eligibility checks, claims status, benefits, provider search.",
+      "Customer operations workflow design for insurers, including enquiry intake, approved information retrieval and escalation to staff.",
     type: "website",
     url: "https://www.leopisha.co.ke/services/customer-operations-automation",
   },
@@ -38,7 +38,7 @@ export default function CustomerOperationsAutomationPage() {
       audienceType: "Insurance companies, brokers, and TPAs in Kenya",
     },
     description:
-      "24/7 member support automation via WhatsApp and portal. Eligibility checks, claims status, benefits, provider search.",
+      "Customer operations workflow design for insurers, including enquiry intake, approved information retrieval and escalation to staff.",
   };
 
   return (
