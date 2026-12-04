@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Automation Diagnosis",
+  title: "Automation Diagnosis | Leo Pisha",
   description:
-    "Workflow diagnosis for Kenyan insurance teams. Leo Pisha maps the current process, identifies manual effort and bottlenecks, and develops a prioritised set of automation opportunities and next steps.",
+    "Workflow diagnosis for business operations. Leo Pisha maps your current process, identifies manual effort and bottlenecks, and develops a prioritised set of automation opportunities and next steps.",
   keywords: [
-    "insurance workflow diagnosis Kenya",
-    "insurance process audit Kenya",
-    "insurance automation diagnosis Kenya",
-    "insurance automation consultant Kenya",
+    "workflow diagnosis Kenya",
+    "business process audit Kenya",
+    "automation diagnosis Kenya",
+    "process audit Kenya",
   ],
   openGraph: {
     title: "Automation Diagnosis | Leo Pisha",
     description:
-      "Workflow diagnosis for Kenyan insurance teams. Leo Pisha maps the current process, identifies manual effort and bottlenecks, and develops a prioritised set of automation opportunities and next steps.",
+      "Workflow diagnosis: map your current process, identify manual effort and bottlenecks, and develop a prioritised set of automation opportunities.",
     type: "website",
     url: "https://www.leopisha.co.ke/services/automation-diagnosis",
   },
@@ -36,10 +36,10 @@ export default function AutomationDiagnosisPage() {
     areaServed: "KE",
     audience: {
       "@type": "Audience",
-      audienceType: "Insurance companies, brokers, and TPAs in Kenya",
+      audienceType: "Businesses and teams with manual operational workflows",
     },
     description:
-      "Workflow diagnosis for Kenyan insurance teams. Leo Pisha maps the current process, identifies manual effort and bottlenecks, and develops a prioritised set of automation opportunities and next steps.",
+      "Workflow diagnosis: map your current process, identify manual effort and bottlenecks, and develop a prioritised set of automation opportunities and next steps.",
   };
 
   return (
@@ -65,7 +65,7 @@ export default function AutomationDiagnosisPage() {
       <section className="section-padding bg-background">
         <div className="container-custom">
           <h1 className="font-heading font-medium text-4xl sm:text-5xl lg:text-6xl text-foreground mb-5">
-            Automation Diagnosis for Insurance Workflows
+            Automation Diagnosis for Business Workflows
           </h1>
           <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed mb-10">
             Leo Pisha maps your workflows, quantifies the cost of manual work, and delivers a
@@ -87,8 +87,8 @@ export default function AutomationDiagnosisPage() {
             <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">What we diagnose</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
-                <li>Claims processing workflows</li>
-                <li>Underwriting turnaround bottlenecks</li>
+                <li>Document processing workflows</li>
+                <li>Request routing bottlenecks</li>
                 <li>Customer response delays</li>
                 <li>Manual data entry and rework</li>
                 <li>System integration gaps</li>
@@ -143,9 +143,9 @@ export default function AutomationDiagnosisPage() {
                 Book a Discovery Call
               </button>
             </Link>
-            <Link href="/case-studies">
+            <Link href="/workflows">
               <button className="inline-flex items-center justify-center px-8 py-3.5 border border-border-soft rounded-lg font-medium text-foreground hover:border-accent/50 hover:bg-accent/5 hover:text-accent transition-colors">
-                View Case Studies
+                View example workflows
               </button>
             </Link>
           </div>

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     "AI workflow automation",
     "intelligent document processing",
     "systems integration",
-    "insurance workflow automation",
+    "custom automation solutions",
   ],
   authors: [{ name: "Leo Pisha" }],
   creator: "Leo Pisha",

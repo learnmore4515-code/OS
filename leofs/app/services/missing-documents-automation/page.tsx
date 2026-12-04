@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Missing Document & KYC Reminder Automation",
+  title: "Missing Document & KYC Reminder Automation | Leo Pisha",
   description:
-    "Stop chasing clients for missing insurance documents. Automated KYC reminders, claims document follow-ups, and document tracking for Kenyan insurance teams. Reduce manual chasing and speed up claims processing.",
+    "Stop chasing clients for missing documents. Automated KYC reminders, document follow-ups and document tracking for business teams. Reduce manual chasing and speed up processing.",
   keywords: [
     "missing document automation Kenya",
-    "claims document tracking Kenya",
-    "KYC reminder automation insurance",
-    "insurance document follow-up automation",
-    "missing documents insurance Kenya",
+    "document tracking Kenya",
+    "KYC reminder automation",
+    "document follow-up automation",
+    "missing documents Kenya",
   ],
   openGraph: {
     title: "Missing Document & KYC Reminder Automation | Leo Pisha",
     description:
-      "Stop chasing clients for missing insurance documents. Automated KYC reminders, claims document follow-ups, and document tracking for Kenyan insurance teams.",
+      "Stop chasing clients for missing documents. Automated KYC reminders, document follow-ups and document tracking.",
     type: "website",
     url: "https://www.leopisha.co.ke/services/missing-documents-automation",
   },
@@ -37,10 +37,10 @@ export default function MissingDocumentsAutomationPage() {
     areaServed: "KE",
     audience: {
       "@type": "Audience",
-      audienceType: "Insurance companies, brokers, and TPAs in Kenya",
+      audienceType: "Businesses and teams collecting documents from customers",
     },
     description:
-      "Automated KYC reminders, claims document follow-ups, and document tracking for Kenyan insurance teams. Reduce manual chasing and speed up claims processing.",
+      "Automated KYC reminders, document follow-ups and document tracking. Reduce manual chasing and speed up processing.",
   };
 
   return (
@@ -69,18 +69,16 @@ export default function MissingDocumentsAutomationPage() {
             Missing Document & KYC Reminder Automation
           </h1>
           <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed mb-10">
-            Stop chasing clients for missing insurance documents. Leo Pisha helps Kenyan insurance
-            teams automate KYC reminders, claims document follow-ups, and document tracking — so
-            claims move faster and your team stops spending hours on manual chasing.
+            Stop chasing clients for missing documents. Leo Pisha helps business teams automate KYC reminders, document follow-ups and document tracking — so work moves faster and your team stops spending hours on manual chasing.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 mb-12">
             <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">The problem</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
-                <li>Claims stall waiting on missing KYC or supporting documents</li>
+                <li>Work stalls waiting on missing KYC or supporting documents</li>
                 <li>Staff spend hours chasing clients by phone and email</li>
-                <li>No clear view of which claims are blocked on documents</li>
+                <li>No clear view of which work is blocked on documents</li>
                 <li>Follow-ups are inconsistent or forgotten</li>
                 <li>Clients respond slowly because reminders are not structured</li>
               </ul>
@@ -91,7 +89,7 @@ export default function MissingDocumentsAutomationPage() {
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Document request and reminder workflows</li>
                 <li>KYC document collection reminders</li>
-                <li>Claims document tracking and status visibility</li>
+                <li>Document tracking and status visibility</li>
                 <li>Escalation routing for overdue documents</li>
                 <li>Client communication templates and scheduling</li>
               </ul>
@@ -104,19 +102,19 @@ export default function MissingDocumentsAutomationPage() {
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Faster document collection from clients</li>
                 <li>Fewer manual follow-up steps where reminders fit the process</li>
-                <li>Fewer stalled claims waiting on paperwork</li>
+                <li>Fewer stalled items waiting on paperwork</li>
                 <li>Consistent, timely follow-ups</li>
-                <li>Claims processed faster with fewer delays</li>
+                <li>Items processed faster with fewer delays</li>
               </ul>
             </div>
 
             <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Example workflow</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
-                <li>Claim opened — missing documents identified</li>
+                <li>Item opened — missing documents identified</li>
                 <li>Automated reminder sent to client</li>
                 <li>Follow-up escalates if no response</li>
-                <li>Document received — claim moves forward</li>
+                <li>Document received — item moves forward</li>
                 <li>Team notified only when action is needed</li>
               </ul>
             </div>
@@ -128,9 +126,9 @@ export default function MissingDocumentsAutomationPage() {
                 Book a Discovery Call
               </button>
             </Link>
-            <Link href="/case-studies">
+            <Link href="/workflows">
               <button className="inline-flex items-center justify-center px-8 py-3.5 border border-border-soft rounded-lg font-medium text-foreground hover:border-accent/50 hover:bg-accent/5 hover:text-accent transition-colors">
-                View Case Studies
+                View example workflows
               </button>
             </Link>
           </div>

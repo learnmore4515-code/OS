@@ -4,11 +4,11 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Managed Automation Operations",
   description:
-    "Leo Pisha runs and optimizes your automations. Monthly reviews, proactive improvements, priority support. You own the IP. Managed automation operations for Kenyan insurance teams.",
+    "Leo Pisha runs and optimizes your automations. Monthly reviews, proactive improvements, priority support. You own the IP. Managed automation operations for businesses in Kenya.",
   keywords: [
     "managed automation operations Kenya",
-    "insurance automation retainer Kenya",
-    "managed insurance automation services",
+    "automation retainer Kenya",
+    "managed automation services",
   ],
   openGraph: {
     title: "Managed Automation Operations | Leo Pisha",
@@ -35,7 +35,7 @@ export default function ManagedAutomationOperationsPage() {
     areaServed: "KE",
     audience: {
       "@type": "Audience",
-      audienceType: "Insurance companies, brokers, and TPAs in Kenya",
+      audienceType: "Businesses and teams operating automated workflows",
     },
     description:
       "Leo Pisha runs and optimizes your automations. Monthly reviews, proactive improvements, priority support. You own the IP.",
@@ -64,7 +64,7 @@ export default function ManagedAutomationOperationsPage() {
       <section className="section-padding bg-background">
         <div className="container-custom">
           <h1 className="font-heading font-medium text-4xl sm:text-5xl lg:text-6xl text-foreground mb-5">
-            Managed Automation Operations for Kenyan Insurers
+            Managed Automation Operations
           </h1>
           <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed mb-10">
             Leo Pisha runs and optimizes your automations. Monthly reviews, proactive improvements,

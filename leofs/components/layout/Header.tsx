@@ -31,7 +31,7 @@ export function Header() {
         <Link href="/" className="flex items-center gap-3" aria-label="Leo Pisha Home">
           <span className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Leo Pisha</span>
           <span className="hidden h-5 w-px bg-border sm:block" aria-hidden="true" />
-          <span className="hidden text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:block">Workflow automation</span>
+          <span className="hidden text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-muted-foreground sm:block">Business automation</span>
         </Link>
         <div className="hidden items-center gap-6 xl:flex">
           {navigation.map((item) => <Link key={item.name} href={item.href} className="text-[0.82rem] font-medium text-muted-foreground transition-colors hover:text-foreground">{item.name}</Link>)}

@@ -184,10 +184,10 @@ export default function WorkflowAutomationSmallBusinessPage() {
           <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed mb-6">
             Generic automation vendors sell tools and leave you to figure out the workflows. Leo
             Pisha focuses on practical implementation — mapping your actual process, building it,
-            and handing it over. For Kenyan insurance businesses, that implementation also draws on
-            insurance-domain experience across claims, underwriting, renewals, and customer
+            and handing it over. For businesses in any sector, this implementation draws on
+            cross-industry experience with document workflows, request routing,
             operations. For other small businesses, the same disciplined approach applies without
-            forcing insurance into every conversation.
+            whatever its industry.
           </p>
           <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed mb-10">
             Not sure where to start? Begin with an <Link href="/services/automation-diagnosis">Automation Diagnosis</Link> — we map your process, quantify the manual work, and deliver a prioritized roadmap before you commit to a build.
