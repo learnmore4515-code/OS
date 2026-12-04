@@ -1,137 +1,36 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { ArrowRight, Check, Workflow, FileText, GitBranch, Activity } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { gsap } from "gsap";
+
+const stages = [
+  { label: "Trigger", detail: "A request, document or event arrives", icon: FileText },
+  { label: "Orchestrate", detail: "Rules, AI and workflow logic coordinate the next step", icon: Workflow },
+  { label: "Execute", detail: "Connected systems act, with exceptions routed to people", icon: GitBranch },
+];
 
 export function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      const hero = heroRef.current;
-      if (!hero) return;
-
-      gsap.fromTo(
-        hero.querySelectorAll('[data-animate="fade-up"]'),
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.08,
-          duration: 0.75,
-          ease: "expo.out",
-        }
-      );
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section
-      ref={heroRef}
-      className="relative overflow-hidden bg-primary pt-32 pb-24 text-on-primary sm:pt-36 lg:pt-40 lg:pb-32"
-      aria-labelledby="hero-heading"
-    >
-      <div className="absolute inset-0 opacity-50 premium-grid" aria-hidden="true" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgb(216_192_138_/_0.18),_transparent_42%)]" aria-hidden="true" />
+    <section className="relative overflow-hidden bg-primary pt-32 pb-24 text-on-primary sm:pt-36 lg:pt-40 lg:pb-32" aria-labelledby="hero-heading">
+      <div className="absolute inset-0 opacity-40 premium-grid" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,_rgb(216_192_138_/_0.16),_transparent_42%)]" aria-hidden="true" />
       <div className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-accent/50 to-transparent" aria-hidden="true" />
-
       <div className="container-custom relative">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:items-end">
-          <div className="max-w-4xl">
-            <div
-              data-animate="fade-up"
-              className="section-kicker border-white/10 bg-white/5 text-on-primary/70"
-            >
-              Insurance workflow automation
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(340px,0.92fr)] lg:items-center">
+          <div className="max-w-3xl">
+            <p className="section-kicker border-white/10 bg-white/5 text-on-primary/70">Automation consultancy · Systems engineering</p>
+            <h1 id="hero-heading" className="mt-8 max-w-3xl font-heading text-4xl leading-[1.02] tracking-tight text-on-primary sm:text-5xl lg:text-[4.4rem] xl:text-[5rem]">We engineer systems that make business operations work better.</h1>
+            <p className="mt-8 max-w-2xl text-lg leading-relaxed text-on-primary/72 sm:text-xl">We design and implement automation systems that connect business tools, coordinate workflows and move repetitive operational work forward, with people in control of the decisions that matter.</p>
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <Link href="https://calendly.com/leopishaagency/new-meeting"><Button size="xl" className="min-w-[220px]">Discuss an operation</Button></Link>
+              <Link href="#how-i-work" className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.16em] text-on-primary/68 transition-colors hover:text-on-primary">How we work <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
-
-            <h1
-              id="hero-heading"
-              data-animate="fade-up"
-              className="mt-8 max-w-4xl font-heading text-4xl leading-[1] tracking-tight text-on-primary sm:text-5xl lg:text-[4.5rem] xl:text-[5rem]"
-            >
-              Leo Pisha helps businesses improve operations through workflow automation.
-            </h1>
-
-            <p
-              data-animate="fade-up"
-              className="mt-8 max-w-2xl text-lg leading-relaxed text-on-primary/72 sm:text-xl"
-            >
-              When claims are slow, underwriting takes too long, or follow-up slips, Leo Pisha helps businesses fix the workflow behind it and automate the steps that keep wasting time.
-            </p>
-
-            <div
-              data-animate="fade-up"
-              className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
-            >
-              <Link href="https://calendly.com/leopishaagency/new-meeting">
-                <Button size="xl" className="min-w-[240px]">
-                  Book a consultation
-                </Button>
-              </Link>
-              <Link
-                href="#how-i-work"
-                className="inline-flex items-center text-sm font-semibold uppercase tracking-[0.18em] text-on-primary/68 transition-colors duration-200 hover:text-on-primary"
-              >
-                See how I work
-              </Link>
-            </div>
-
-            <div
-              data-animate="fade-up"
-              className="mt-10 grid gap-4 text-sm text-on-primary/68 sm:grid-cols-3"
-            >
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-                <p className="font-medium text-on-primary">Claims and underwriting first</p>
-                <p className="mt-1 text-on-primary/62">That is usually where manual work costs the most time and creates the most friction.</p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-                <p className="font-medium text-on-primary">Built around your workflow</p>
-                <p className="mt-1 text-on-primary/62">I start with the part of the process that is breaking, then design the automation around that.</p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-                <p className="font-medium text-on-primary">Made to be used after launch</p>
-                <p className="mt-1 text-on-primary/62">The handover matters. Your team should know what is running, what it does, and why it is there.</p>
-              </div>
-            </div>
+            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-on-primary/62">{["Workflow orchestration", "Document processing", "Systems integration"].map((item) => <span key={item} className="inline-flex items-center gap-2"><Check className="h-4 w-4 text-accent-soft" aria-hidden="true" />{item}</span>)}</div>
           </div>
-
-          <aside
-            data-animate="fade-up"
-            className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))] p-7 text-left text-on-primary shadow-2xl shadow-black/20 backdrop-blur-sm lg:p-8"
-          >
-            <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-accent/65 to-transparent" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent-soft">Where Leo Pisha looks first</p>
-            <h2 className="mt-5 font-heading text-[1.7rem] leading-tight text-on-primary sm:text-[2rem]">
-              Where the work gets stuck, who is waiting on it, and what the client ends up feeling.
-            </h2>
-            <div className="mt-8 space-y-5 text-sm text-on-primary/70">
-              <div className="border-l border-accent/40 pl-4">
-                <p className="font-medium text-on-primary">Claims that wait for the next step</p>
-                <p className="mt-1">Documents move, teams wait, and response time stretches longer than it should.</p>
-              </div>
-              <div className="border-l border-accent/40 pl-4">
-                <p className="font-medium text-on-primary">Underwriting that depends on back-and-forth</p>
-                <p className="mt-1">The queue gets longer when too much of the work still depends on people chasing updates by hand.</p>
-              </div>
-              <div className="border-l border-accent/40 pl-4">
-                <p className="font-medium text-on-primary">Client requests that fall through the cracks</p>
-                <p className="mt-1">What looks like a service problem from the outside is often a workflow problem inside the business.</p>
-              </div>
-            </div>
-            <div className="mt-8 rounded-2xl border border-white/10 bg-black/10 p-5">
-              <p className="text-xs uppercase tracking-[0.22em] text-on-primary/45">Consultation focus</p>
-              <p className="mt-3 text-base leading-relaxed text-on-primary/78">
-                In the first session, we map the delay, identify the repeated manual steps, and decide whether automation is the right fix.
-              </p>
-            </div>
+          <aside className="relative rounded-[1.5rem] border border-white/12 bg-white/[0.045] p-6 shadow-2xl shadow-black/20 sm:p-8" aria-label="Illustrative automation architecture">
+            <div className="flex items-center justify-between border-b border-white/10 pb-5"><div><p className="text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-accent-soft">System architecture</p><p className="mt-1 text-sm text-on-primary/55">An example of how work can move</p></div><span className="rounded-full border border-white/10 px-3 py-1 text-[0.65rem] uppercase tracking-[0.14em] text-on-primary/55">Illustrative</span></div>
+            <div className="mt-7 space-y-3">{stages.map((stage, index) => { const Icon = stage.icon; return <div key={stage.label}><div className="flex items-center gap-4 rounded-xl border border-white/10 bg-black/10 p-4"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-accent-soft"><Icon className="h-5 w-5" aria-hidden="true" /></span><div className="min-w-0"><p className="font-medium text-on-primary">{stage.label}</p><p className="mt-1 text-sm leading-relaxed text-on-primary/55">{stage.detail}</p></div></div>{index < stages.length - 1 && <div className="ml-9 h-4 border-l border-dashed border-accent/55" aria-hidden="true" />}</div>; })}</div>
+            <div className="mt-5 grid grid-cols-2 gap-3"><div className="rounded-xl border border-white/10 bg-white/[0.035] p-4"><Activity className="h-4 w-4 text-accent-soft" aria-hidden="true" /><p className="mt-3 text-xs font-medium text-on-primary">Execution visibility</p><p className="mt-1 text-xs leading-relaxed text-on-primary/48">Logs, status and exception handling</p></div><div className="rounded-xl border border-white/10 bg-white/[0.035] p-4"><Check className="h-4 w-4 text-accent-soft" aria-hidden="true" /><p className="mt-3 text-xs font-medium text-on-primary">Human oversight</p><p className="mt-1 text-xs leading-relaxed text-on-primary/48">Review where judgement is needed</p></div></div>
+            <p className="mt-5 text-xs leading-relaxed text-on-primary/40">Conceptual illustration, not a representation of a deployed client system.</p>
           </aside>
         </div>
       </div>
