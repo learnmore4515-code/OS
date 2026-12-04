@@ -3,43 +3,43 @@ import Link from "next/link";
 const capabilities = [
   {
     number: "01",
-    title: "Business process automation",
-    problem: "Work stalls between teams because triggers, approvals and handoffs depend on someone remembering the next step.",
-    system: "Multi-step processes with conditional logic, approval routing, exception handling and background execution that run without manual coordination.",
-    outcome: "Routine work moves forward on its own, with people only stepping in for decisions that need judgment.",
-    parts: ["Triggers and conditional logic", "Approval routing", "Exception handling", "Background execution"],
+    title: "Documents that move on their own",
+    problem: "Your team spends hours chasing missing documents — IDs, certificates, invoices, supporting files — asking the same questions over and over by phone and email.",
+    system: "A workflow that requests what's needed, tracks what arrives, checks it's complete, and follows up automatically on anything still missing.",
+    outcome: "Documents flow through your business without someone chasing them by hand.",
+    parts: ["Document requests and reminders", "Completeness checks", "Automatic follow-ups", "Status visibility"],
   },
   {
     number: "02",
-    title: "AI-powered business systems",
-    problem: "Information is locked in documents, messages and records that someone has to read, classify and act on by hand.",
-    system: "Practical AI for information processing, classification, extraction, decision support and knowledge retrieval — applied where it adds real operational value.",
-    outcome: "Your team spends less time processing information and more time making decisions.",
-    parts: ["Information processing", "Classification and extraction", "Decision support", "Knowledge retrieval"],
+    title: "Requests that reach the right person",
+    problem: "Requests arrive by email, web form and phone, and someone has to read, sort and assign every one by hand — so things sit in an inbox until someone remembers them.",
+    system: "Requests are captured, sorted and routed to the right person or team automatically, with a reminder if nothing happens within the agreed time.",
+    outcome: "Nothing gets lost or forgotten sitting in an inbox.",
+    parts: ["Email and form intake", "Automatic sorting and routing", "Overdue reminders", "Request tracking"],
   },
   {
     number: "03",
-    title: "Systems integration",
-    problem: "The same information is copied between spreadsheets, inboxes and business applications because tools do not talk to each other.",
-    system: "Connections between business applications, databases, APIs and existing software so information moves reliably across your stack.",
-    outcome: "Data stays consistent across systems without duplicate entry or manual reconciliation.",
-    parts: ["API and application connections", "Data mapping and validation", "Duplicate and mismatch checks", "Status reporting"],
+    title: "Your tools talking to each other",
+    problem: "The same customer or order details get typed into two or three different systems by hand — spreadsheets, inboxes, business software — because they don't talk to each other.",
+    system: "Your tools share information automatically. When something changes in one place, it updates everywhere it needs to, without anyone retyping it.",
+    outcome: "No duplicate entry, no mismatched records, no manual reconciliation.",
+    parts: ["Tool connections", "Data syncing", "Duplicate checks", "Status reporting"],
   },
   {
     number: "04",
-    title: "Operational workflow engineering",
-    problem: "Work crosses people, departments and applications but no one owns the end-to-end process.",
-    system: "Designed systems that coordinate work across teams, with clear ownership, hand-off points and visibility into where things stand.",
-    outcome: "Every step in the process has a defined owner and a known status.",
-    parts: ["Cross-team coordination", "Hand-off design", "Process visibility", "Ownership mapping"],
+    title: "Work that crosses teams without stalling",
+    problem: "Work passes between people and departments, but no one owns the whole thing — so it stalls, and no one knows exactly where it is.",
+    system: "Every step has a clear owner and a known status. Everyone can see where things stand, what's waiting on whom, and what needs attention.",
+    outcome: "Work keeps moving, with one person accountable at each step.",
+    parts: ["Clear ownership at each step", "Hand-off tracking", "Process visibility", "Accountability"],
   },
   {
     number: "05",
-    title: "Custom automation systems",
-    problem: "Standard software cannot handle your specific process, so workarounds and spreadsheets fill the gaps.",
-    system: "Tailored automation built around your actual process, tools and decision rules — not off-the-shelf configuration.",
-    outcome: "A system that fits how your business actually operates.",
-    parts: ["Process analysis", "Custom system design", "Build and testing", "Handover and support"],
+    title: "Software built around your actual process",
+    problem: "Off-the-shelf software doesn't quite fit how your business works, so your team works around it with spreadsheets and manual steps.",
+    system: "A system built around your actual process, your tools and how your team makes decisions — not off-the-shelf configuration you have to bend to.",
+    outcome: "Software that fits your business, not the other way around.",
+    parts: ["Process review", "Custom system build", "Testing and training", "Handover and support"],
   },
 ];
 
@@ -52,13 +52,13 @@ export function ServicesPage() {
             <div className="max-w-3xl">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-soft">Business automation consultancy · Kenya</p>
               <h1 className="mt-6 font-heading text-4xl font-semibold leading-[1.05] tracking-tight text-on-primary sm:text-5xl lg:text-[4rem]">
-                Intelligent automation systems for business operations.
+                Your team stops chasing paperwork by hand.
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-on-primary/70">
-                Leo Pisha engineers automation systems that eliminate operational bottlenecks, connect disconnected business applications and automate complex multi-step workflows.
+                Leo Pisha builds the systems that run your routine work — collecting information, routing requests, connecting your tools and following up on what's stuck — so your people only step in for decisions that need them.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex items-center justify-center bg-accent px-6 py-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-soft">Start a conversation</Link>
+                <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex items-center justify-center bg-accent px-6 py-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-soft">Book a free consultation</Link>
                 <Link href="/workflows" className="inline-flex items-center justify-center border border-white/25 px-6 py-4 text-sm font-semibold text-on-primary transition-colors hover:border-white/60 hover:bg-white/5">See example workflows <span className="ml-2" aria-hidden="true">&#8599;</span></Link>
               </div>
             </div>
@@ -66,9 +66,9 @@ export function ServicesPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent-soft">How we work</p>
               <ol className="mt-5 space-y-4">
                 {[
-                  ["Understand the process", "We map how work actually moves through your business."],
-                  ["Engineer the system", "We design triggers, logic, integrations and exception paths before building."],
-                  ["Prove it works", "We test realistic scenarios and verify failure handling before handover."],
+                  ["We look at your process", "We map how work moves through your business today — where it starts, where it waits and who touches it."],
+                  ["We build the system", "We design and build the workflow that handles the routine steps automatically, before writing a line of code you don't need."],
+                  ["We hand it over", "You get a working system your team can run, with training and support so you're not left figuring it out alone."],
                 ].map(([title, description], index) => (
                   <li key={title} className="grid grid-cols-[1.7rem_1fr] gap-3">
                     <span className="pt-0.5 text-xs font-semibold tabular-nums text-accent-soft">0{index + 1}</span>
@@ -85,12 +85,12 @@ export function ServicesPage() {
       <section className="py-20 sm:py-24" aria-labelledby="capabilities-heading">
         <div className="container-custom">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">What we engineer</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">What we build</p>
             <h2 id="capabilities-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
-              Five capabilities, one engineering approach.
+              Five problems we solve, one engineering approach.
             </h2>
             <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Each engagement is designed around a specific business process, the systems already in use and the decisions that must remain with your team.
+              Each one starts with a real business problem your team faces today — not with software we want to sell you.
             </p>
           </div>
           <div className="mt-12 border-t border-border">
@@ -99,25 +99,20 @@ export function ServicesPage() {
                 <p className="text-sm font-semibold tabular-nums text-accent">{capability.number}</p>
                 <div>
                   <h3 className="font-heading text-2xl font-semibold leading-snug text-foreground">{capability.title}</h3>
-                  <Link href="/workflows" className="mt-4 inline-flex items-center border-b border-accent pb-1 text-sm font-semibold text-accent hover:text-foreground">See example flows <span className="ml-2" aria-hidden="true">&#8599;</span></Link>
+                  <Link href="/workflows" className="mt-4 inline-flex items-center border-b border-accent pb-1 text-sm font-semibold text-accent hover:text-foreground">See how it works <span className="ml-2" aria-hidden="true">&#8599;</span></Link>
                 </div>
                 <div>
                   <div>
-                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">The business problem</p>
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">The problem</p>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{capability.problem}</p>
                   </div>
                   <div className="mt-6">
-                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">What we engineer</p>
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">What we build</p>
                     <p className="mt-2 text-sm leading-relaxed text-foreground/80">{capability.system}</p>
                   </div>
                   <div className="mt-6">
-                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Intended outcome</p>
+                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-muted-foreground">The result</p>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{capability.outcome}</p>
-                    <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 border-t border-border pt-4">
-                      {capability.parts.map((part) => (
-                        <li key={part} className="text-xs text-muted-foreground">{part}</li>
-                      ))}
-                    </ul>
                   </div>
                 </div>
               </article>
@@ -130,13 +125,13 @@ export function ServicesPage() {
         <div className="container-custom grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Not off-the-shelf software</p>
-            <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">Engineered for your process.</h2>
+            <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">Built around your work.</h2>
           </div>
           <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            <div><h3 className="font-semibold text-foreground">Built around your work</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Systems designed around your actual process, tools and decision rules — not generic software configuration.</p></div>
-            <div><h3 className="font-semibold text-foreground">People stay in control</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Sensitive decisions, uncertain documents and exceptional cases are routed for human review.</p></div>
-            <div><h3 className="font-semibold text-foreground">Visible execution</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Execution history, alerts and recovery paths make the process observable.</p></div>
-            <div><h3 className="font-semibold text-foreground">No vendor lock-in</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">You own the systems we build. Production-grade tools, no proprietary black boxes.</p></div>
+            <div><h3 className="font-semibold text-foreground">Fits your process</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Systems designed around how your business actually operates — not generic software you have to bend to.</p></div>
+            <div><h3 className="font-semibold text-foreground">People stay in control</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Sensitive decisions, uncertain documents and exceptions go to a person. Automation handles the routine, not the judgement calls.</p></div>
+            <div><h3 className="font-semibold text-foreground">You can see what's happening</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Every step has a clear owner and a known status, so you're never wondering where something is.</p></div>
+            <div><h3 className="font-semibold text-foreground">You own it</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">The systems we build belong to you. No proprietary black boxes, no vendor lock-in.</p></div>
           </div>
         </div>
       </section>
@@ -146,9 +141,9 @@ export function ServicesPage() {
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Start with one process</p>
             <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">Bring us the work your team is tired of chasing.</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">We will establish how it works today, which systems are involved and whether automation is the right way to improve it.</p>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground">We'll look at how it works today, show you what can be automated, and tell you honestly whether it's worth doing.</p>
           </div>
-          <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex shrink-0 items-center justify-center bg-primary px-7 py-4 text-sm font-semibold text-on-primary transition-colors hover:bg-secondary">Start a conversation <span className="ml-3" aria-hidden="true">&#8599;</span></Link>
+          <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex shrink-0 items-center justify-center bg-primary px-7 py-4 text-sm font-semibold text-on-primary transition-colors hover:bg-secondary">Book a free consultation <span className="ml-3" aria-hidden="true">&#8599;</span></Link>
         </div>
       </section>
     </main>
