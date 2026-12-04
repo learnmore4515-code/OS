@@ -12,7 +12,7 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden bg-primary pt-32 pb-24 text-on-primary sm:pt-36 lg:pt-40 lg:pb-32" aria-labelledby="hero-heading">
       <div className="absolute inset-0 opacity-40 premium-grid" aria-hidden="true" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,_rgb(216_192_138_/_0.16),_transparent_42%)]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,_rgb(121_168_199_/_0.16),_transparent_42%)]" aria-hidden="true" />
       <div className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-accent/50 to-transparent" aria-hidden="true" />
       <div className="container-custom relative">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(340px,0.92fr)] lg:items-center">
