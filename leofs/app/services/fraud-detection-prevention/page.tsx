@@ -99,7 +99,7 @@ export default function FraudDetectionPreventionPage() {
             <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Step-by-step workflow</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
-                <li>Claim submitted — fraud score calculated instantly</li>
+                <li>Claim submitted — configured risk indicators checked and flagged for review</li>
                 <li>High-risk claims flagged for investigator review</li>
                 <li>Network analysis finds related suspicious claims</li>
                 <li>Investigator manages case through resolution</li>

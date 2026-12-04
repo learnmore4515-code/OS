@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Automation Diagnosis | Leo Pisha",
   description:
-    "Workflow diagnosis for Kenyan insurance teams. Leo Pisha maps your workflows, quantifies the cost of manual work, and delivers a prioritized automation roadmap with ROI projections.",
+    "Workflow diagnosis for Kenyan insurance teams. Leo Pisha maps the current process, identifies manual effort and bottlenecks, and develops a prioritised set of automation opportunities and next steps.",
   keywords: [
     "insurance workflow diagnosis Kenya",
     "insurance process audit Kenya",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Automation Diagnosis | Leo Pisha",
     description:
-      "Workflow diagnosis for Kenyan insurance teams. Leo Pisha maps your workflows, quantifies the cost of manual work, and delivers a prioritized automation roadmap with ROI projections.",
+      "Workflow diagnosis for Kenyan insurance teams. Leo Pisha maps the current process, identifies manual effort and bottlenecks, and develops a prioritised set of automation opportunities and next steps.",
     type: "website",
     url: "https://www.leopisha.co.ke/services/automation-diagnosis",
   },
@@ -39,7 +39,7 @@ export default function AutomationDiagnosisPage() {
       audienceType: "Insurance companies, brokers, and TPAs in Kenya",
     },
     description:
-      "Workflow diagnosis for Kenyan insurance teams. Leo Pisha maps your workflows, quantifies the cost of manual work, and delivers a prioritized automation roadmap with ROI projections.",
+      "Workflow diagnosis for Kenyan insurance teams. Leo Pisha maps the current process, identifies manual effort and bottlenecks, and develops a prioritised set of automation opportunities and next steps.",
   };
 
   return (
@@ -69,7 +69,7 @@ export default function AutomationDiagnosisPage() {
           </h1>
           <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed mb-10">
             Leo Pisha maps your workflows, quantifies the cost of manual work, and delivers a
-            prioritized roadmap with ROI projections. The first step to automation is knowing where
+            prioritised opportunity map and practical next steps. The first step to automation is knowing where
             your process drag lives.
           </p>
 
@@ -104,7 +104,7 @@ export default function AutomationDiagnosisPage() {
                 <li>Measure time and cost of each manual step</li>
                 <li>Identify bottlenecks and error-prone steps</li>
                 <li>Prioritize automation by impact and effort</li>
-                <li>Deliver roadmap with ROI projections</li>
+                <li>Prioritise opportunities by impact, effort and operational risk</li>
               </ul>
             </div>
 

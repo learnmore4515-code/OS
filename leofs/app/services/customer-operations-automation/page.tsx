@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Customer Operations Automation | Leo Pisha",
   description:
-    "24/7 member support automation via WhatsApp and portal. Eligibility checks, claims status, benefits, provider search. Kenyan insurance teams serve members faster with less manual effort.",
+    "Customer operations workflow automation for Kenyan insurers, with WhatsApp and portal intake, approved information retrieval and escalation to staff.",
   keywords: [
     "customer operations automation Kenya",
     "insurance customer service automation Kenya",
@@ -67,7 +67,7 @@ export default function CustomerOperationsAutomationPage() {
             Customer Operations Automation for Kenyan Insurers
           </h1>
           <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed mb-10">
-            24/7 member support automation via WhatsApp and portal. Leo Pisha helps Kenyan insurers
+            Customer operations workflows can organise member enquiries, retrieve approved information and route account-specific or sensitive requests to the appropriate staff member.
             automate eligibility checks, claims status, benefits, and provider search — so members
             get answers faster and your team handles less manual work.
           </p>
@@ -86,7 +86,7 @@ export default function CustomerOperationsAutomationPage() {
             <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">What we automate</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
-                <li>24/7 member support via WhatsApp</li>
+                <li>WhatsApp and portal request intake</li>
                 <li>Member self-service portal</li>
                 <li>Eligibility and benefits checks</li>
                 <li>Claims status inquiries</li>
@@ -101,7 +101,7 @@ export default function CustomerOperationsAutomationPage() {
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Member sends message via WhatsApp or portal</li>
                 <li>Automation identifies intent and retrieves member data</li>
-                <li>Eligibility, benefits, or claims status answered instantly</li>
+                <li>Eligibility, benefits or claims-status enquiries handled through approved response workflows</li>
                 <li>Complex queries routed to human agent with context</li>
                 <li>Interaction logged for follow-up and improvement</li>
               </ul>
@@ -110,7 +110,7 @@ export default function CustomerOperationsAutomationPage() {
             <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Outcomes</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
-                <li>24/7 member support without more staff</li>
+                <li>More consistent routing for common member enquiries</li>
                 <li>Reduced call center volume</li>
                 <li>Faster member response times</li>
                 <li>Higher member satisfaction</li>
@@ -123,7 +123,7 @@ export default function CustomerOperationsAutomationPage() {
             <div className="space-y-4">
               <div className="border-b border-border/70 pb-4">
                 <p className="font-medium text-foreground">Can automation handle complex member questions?</p>
-                <p className="mt-2 text-sm text-muted-foreground">Routine questions are answered instantly. Complex questions are routed to a human agent with full conversation context, so members never repeat themselves.</p>
+                <p className="mt-2 text-sm text-muted-foreground">Routine questions can be answered from approved information where appropriate. Requests requiring judgement or account-specific action are routed to a human agent with the available conversation context.</p>
               </div>
               <div className="border-b border-border/70 pb-4">
                 <p className="font-medium text-foreground">What channels are supported?</p>

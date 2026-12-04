@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Claims Processing Automation | Leo Pisha",
   description:
-    "End-to-end claims automation for Kenyan insurers — from FNOL to settlement. Document ingestion, AI extraction, triage, and auto-approval. Reduce claims processing from weeks to hours.",
+    "Claims workflow automation for Kenyan insurers, covering document intake, information extraction, validation, task routing and human review.",
   keywords: [
     "claims automation Kenya",
     "claims processing automation Kenya",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Claims Processing Automation | Leo Pisha",
     description:
-      "End-to-end claims automation from FNOL to settlement. Document ingestion, AI extraction, triage, and auto-approval. Reduce claims processing from weeks to hours.",
+      "Claims workflow design for Kenyan insurers, covering document intake, information extraction, validation, task routing and human review.",
     type: "website",
     url: "https://www.leopisha.co.ke/services/claims-automation",
   },
@@ -39,7 +39,7 @@ export default function ClaimsAutomationPage() {
       audienceType: "Insurance companies, brokers, and TPAs in Kenya",
     },
     description:
-      "End-to-end claims automation from FNOL to settlement. Document ingestion, AI extraction, triage, and auto-approval. Reduce claims processing from weeks to hours.",
+      "Claims workflow design for Kenyan insurers, covering document intake, information extraction, validation, task routing and human review.",
   };
 
   return (
@@ -68,9 +68,7 @@ export default function ClaimsAutomationPage() {
             Claims Processing Automation for Kenyan Insurers
           </h1>
           <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed mb-10">
-            End-to-end claims automation from FNOL to settlement. Leo Pisha helps Kenyan insurance
-            teams automate document ingestion, AI extraction, triage, and auto-approval — cutting
-            claims processing from weeks to hours.
+            Claims workflows can be designed to structure document intake, extract relevant information, validate requirements and route cases to the appropriate reviewer. The exact workflow depends on each insurer's systems, controls and approval policies.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 mb-12">
@@ -90,7 +88,7 @@ export default function ClaimsAutomationPage() {
                 <li>FNOL (First Notice of Loss) intake</li>
                 <li>Document ingestion and AI extraction</li>
                 <li>Claims triage and routing</li>
-                <li>Auto-approval for low-complexity claims</li>
+                <li>Rules-based triage with human approval where required</li>
                 <li>Adjuster dashboard and case management</li>
               </ul>
             </div>
@@ -103,18 +101,18 @@ export default function ClaimsAutomationPage() {
                 <li>Claim reported via FNOL — details captured automatically</li>
                 <li>Documents uploaded and extracted with AI</li>
                 <li>Claim triaged and routed to the right adjuster</li>
-                <li>Low-complexity claims auto-approved for settlement</li>
+                <li>Approval requests routed to designated adjusters under agreed controls</li>
                 <li>Adjuster manages complex claims end-to-end</li>
               </ul>
             </div>
 
             <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
-              <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Outcomes</h3>
+              <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Potential operational improvements</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
-                <li>Claims processing from weeks to hours</li>
-                <li>Reduced manual data entry</li>
-                <li>Faster claim settlements</li>
-                <li>Improved customer satisfaction</li>
+                <li>Clearer visibility into case status and outstanding requirements</li>
+                <li>Less duplicate data entry</li>
+                <li>More consistent triage and routing</li>
+                <li>Better visibility for claims teams</li>
               </ul>
             </div>
           </div>

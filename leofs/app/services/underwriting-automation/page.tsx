@@ -4,17 +4,17 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Underwriting Automation | Leo Pisha",
   description:
-    "Instant quote-to-bind underwriting automation for motor, property, and SME lines. Risk scoring, straight-through processing, and exception routing for Kenyan insurers.",
+    "Underwriting workflow automation for Kenyan insurers, including structured intake, data validation, document checks, rules-based routing and exception handling.",
   keywords: [
     "underwriting automation Kenya",
     "insurance underwriting automation",
-    "instant quote-to-bind Kenya",
+    "underwriting workflow automation Kenya",
     "insurance automation consultant Kenya",
   ],
   openGraph: {
     title: "Underwriting Automation | Leo Pisha",
     description:
-      "Instant quote-to-bind underwriting automation for motor, property, and SME lines. Risk scoring, straight-through processing, and exception routing.",
+      "Underwriting workflow design for motor, property and SME submissions, including data validation, document checks, rules-based routing and exception handling.",
     type: "website",
     url: "https://www.leopisha.co.ke/services/underwriting-automation",
   },
@@ -39,7 +39,7 @@ export default function UnderwritingAutomationPage() {
       audienceType: "Insurance companies, brokers, and TPAs in Kenya",
     },
     description:
-      "Instant quote-to-bind underwriting automation for motor, property, and SME lines. Risk scoring, straight-through processing, and exception routing.",
+      "Underwriting workflow design for motor, property and SME submissions, including data validation, document checks, rules-based routing and exception handling.",
   };
 
   return (
@@ -68,9 +68,7 @@ export default function UnderwritingAutomationPage() {
             Underwriting Automation for Kenyan Insurers
           </h1>
           <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed mb-10">
-            Instant quote-to-bind underwriting automation for motor, property, and SME lines. Leo
-            Pisha helps Kenyan insurers implement risk scoring, straight-through processing, and
-            exception routing to reduce underwriting turnaround from days to minutes.
+            Underwriting workflows can be designed to validate submission data, check required documents, apply agreed business rules and route exceptions to the appropriate underwriter. The final design depends on each insurer's risk appetite, systems and approval controls.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 mb-12">
@@ -88,7 +86,7 @@ export default function UnderwritingAutomationPage() {
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">What we automate</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Risk scoring models</li>
-                <li>Straight-through processing (STP) workflows</li>
+                <li>Rules-based routing for standard submissions</li>
                 <li>Exception routing and management</li>
                 <li>Broker portal and adjuster dashboard</li>
                 <li>Reinsurance reporting</li>
@@ -102,7 +100,7 @@ export default function UnderwritingAutomationPage() {
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Application submitted via broker portal</li>
                 <li>Risk score calculated automatically from application data</li>
-                <li>Standard risks approved straight-through</li>
+                <li>Standard cases handled under the insurer's agreed review and approval rules</li>
                 <li>Complex risks routed to underwriter with supporting data</li>
                 <li>Policy issued and bound once decision is made</li>
               </ul>
@@ -124,7 +122,7 @@ export default function UnderwritingAutomationPage() {
             <div className="space-y-4">
               <div className="border-b border-border/70 pb-4">
                 <p className="font-medium text-foreground">Which underwriting tasks can be automated?</p>
-                <p className="mt-2 text-sm text-muted-foreground">Risk scoring, data validation, document verification, and straight-through approval for standard risks. Complex risks still route to human underwriters with all supporting data attached.</p>
+                <p className="mt-2 text-sm text-muted-foreground">Possible workflow design includes data validation, document checks and rules-based routing. Approval authority remains with the insurer's designated underwriters unless an approved control framework specifies otherwise.</p>
               </div>
               <div className="border-b border-border/70 pb-4">
                 <p className="font-medium text-foreground">Will automation replace underwriters?</p>
