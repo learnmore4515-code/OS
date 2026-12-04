@@ -9,7 +9,7 @@ const stages = [
 
 export function Process() {
   return (
-    <section id="how-i-work" className="border-y border-border bg-[#E8ECEE] py-20 sm:py-24" aria-labelledby="process-heading">
+    <section id="how-i-work" className="border-y border-border bg-muted/60 py-20 sm:py-24" aria-labelledby="process-heading">
       <div className="container-custom">
         <div className="max-w-3xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">How an engagement works</p>

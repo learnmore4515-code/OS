@@ -124,7 +124,7 @@ export default function WorkflowsPage() {
                   ))}
                 </ol>
                 <div className="mt-6 grid gap-5 sm:grid-cols-2">
-                  <div className="bg-[#E8ECEE] p-5">
+                  <div className="bg-muted/60 p-5">
                     <p className="text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-foreground">When something needs attention</p>
                     <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{example.exception}</p>
                   </div>
@@ -143,7 +143,7 @@ export default function WorkflowsPage() {
         ))}
       </section>
 
-      <section className="bg-[#E8ECEE] py-16 sm:py-20">
+      <section className="bg-muted/60 py-16 sm:py-20">
         <div className="container-custom flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Your process will be different</p>

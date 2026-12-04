@@ -111,7 +111,7 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-[#E8ECEE] py-16 sm:py-20">
+      <section className="border-y border-border bg-muted/60 py-16 sm:py-20">
         <div className="container-custom grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">What makes it a real automation system</p>
