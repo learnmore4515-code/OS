@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Missing Document & KYC Reminder Automation | Leo Pisha",
+  title: "Missing Document & KYC Reminder Automation",
   description:
     "Stop chasing clients for missing insurance documents. Automated KYC reminders, claims document follow-ups, and document tracking for Kenyan insurance teams. Reduce manual chasing and speed up claims processing.",
   keywords: [

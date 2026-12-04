@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Insurance Automation Consultant Kenya | Leo Pisha",
+  title: "Insurance Automation Consultant Kenya",
   description:
-    "Leo Pisha helps insurance teams in Kenya automate claims, underwriting, and customer operations. Kenya-based insurance workflow automation consulting. Book a free consultation.",
+    "Leo Pisha helps insurance teams in Kenya automate claims, underwriting, and customer operations. Kenya-based insurance workflow automation consulting. Book a discovery call.",
   keywords: [
     "insurance automation consultant Kenya",
     "insurance automation Nairobi",
@@ -113,7 +113,7 @@ export default function KenyaPage() {
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="https://calendly.com/leopishaagency/new-meeting">
               <button className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-on-primary rounded-2xl font-medium hover:bg-primary/90 transition-colors">
-                Book a Free Consultation
+                Book a Discovery Call
               </button>
             </Link>
           </div>

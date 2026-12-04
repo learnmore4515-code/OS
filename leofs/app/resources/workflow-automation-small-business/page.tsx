@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Workflow Automation for Small Businesses in Kenya | Leo Pisha",
+  title: "Workflow Automation for Small Businesses in Kenya",
   description:
     "Practical workflows Kenyan small businesses can automate — lead follow-ups, document collection, approvals, reporting — and how to decide when automation helps versus staying manual.",
   keywords: [

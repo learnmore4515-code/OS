@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Insurance Renewal Reminder Automation | Leo Pisha",
+  title: "Insurance Renewal Reminder Automation",
   description:
     "Stop losing renewals to missed follow-ups. Automated insurance renewal reminders, policy expiry tracking, and renewal follow-up workflows for Kenyan insurers. Improve retention and reduce lapsed policies.",
   keywords: [

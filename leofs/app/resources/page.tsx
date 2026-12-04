@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Resources | Leo Pisha",
+  title: "Resources",
   description:
     "Practical guides to help Kenyan businesses automate repetitive work and decide where automation fits — from workflow diagnosis to hands-on implementation.",
   openGraph: {

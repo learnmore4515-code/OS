@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Automation Diagnosis | Leo Pisha",
+  title: "Automation Diagnosis",
   description:
     "Workflow diagnosis for Kenyan insurance teams. Leo Pisha maps the current process, identifies manual effort and bottlenecks, and develops a prioritised set of automation opportunities and next steps.",
   keywords: [

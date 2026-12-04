@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Underwriting Automation | Leo Pisha",
+  title: "Underwriting Automation",
   description:
     "Underwriting workflow automation for Kenyan insurers, including structured intake, data validation, document checks, rules-based routing and exception handling.",
   keywords: [
@@ -109,7 +109,7 @@ export default function UnderwritingAutomationPage() {
             <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Outcomes</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
-                <li>Quote-to-bind in minutes, not days</li>
+                <li>Faster quote-to-bind decisions</li>
                 <li>Reduced manual underwriting effort</li>
                 <li>Consistent risk decisions</li>
                 <li>Faster policy issuance</li>

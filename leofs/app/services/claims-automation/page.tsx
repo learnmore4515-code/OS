@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Claims Processing Automation | Leo Pisha",
+  title: "Claims Processing Automation",
   description:
     "Claims workflow automation for Kenyan insurers, covering document intake, information extraction, validation, task routing and human review.",
   keywords: [

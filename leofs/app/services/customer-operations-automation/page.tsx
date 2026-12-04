@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Customer Operations Automation | Leo Pisha",
+  title: "Customer Operations Automation",
   description:
     "Customer operations workflow automation for Kenyan insurers, with WhatsApp and portal intake, approved information retrieval and escalation to staff.",
   keywords: [

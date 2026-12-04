@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Fraud Detection & Prevention | Leo Pisha",
+  title: "Fraud Detection & Prevention",
   description:
     "AI-powered fraud detection for Kenyan insurers. Fraud scoring at claim intake, network analysis, anomaly detection, and investigator case management. Stop fraud before it pays out.",
   keywords: [
