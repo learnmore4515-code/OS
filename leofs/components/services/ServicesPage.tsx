@@ -121,6 +121,59 @@ export function ServicesPage() {
         </div>
       </section>
 
+      <section className="py-20 sm:py-24" aria-labelledby="services-heading">
+        <div className="container-custom">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Our services</p>
+            <h2 id="services-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              Dedicated service pages
+            </h2>
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Each service has its own page with the full detail. Choose the one that matches your situation.
+            </p>
+          </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                title: "Business Process Automation Kenya",
+                href: "/services/business-process-automation",
+                summary: "Request routing, document collection, approval management and systems integration.",
+              },
+              {
+                title: "Business Automation Company Nairobi",
+                href: "/services/business-automation-nairobi",
+                summary: "Workflow systems for Nairobi businesses — request routing, document collection and tool connections.",
+              },
+              {
+                title: "AI Agency Kenya",
+                href: "/services/ai-agency-kenya",
+                summary: "Practical AI systems for document processing, information extraction and decision support.",
+              },
+              {
+                title: "AI Automation Services Kenya",
+                href: "/services/ai-automation-services-kenya",
+                summary: "AI-powered document processing, extraction and decision support applied where it adds value.",
+              },
+              {
+                title: "Workflow Automation Company Kenya",
+                href: "/services/workflow-automation-kenya",
+                summary: "Systems that route requests, collect documents, manage approvals and connect your tools.",
+              },
+              {
+                title: "Custom Automation Solutions Kenya",
+                href: "/services/custom-automation-kenya",
+                summary: "Automation built around your actual process — not off-the-shelf software you bend to.",
+              },
+            ].map((service) => (
+              <article key={service.title} className="border border-border rounded-lg p-6 hover:border-accent/50 transition-colors">
+                <Link href={service.href} className="font-heading font-semibold text-lg text-foreground hover:text-accent transition-colors">{service.title}</Link>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{service.summary}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="border-y border-border bg-muted/60 py-16 sm:py-20">
         <div className="container-custom grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div>
