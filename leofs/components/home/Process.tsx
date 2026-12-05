@@ -1,111 +1,34 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const steps = [
-  {
-    number: "01",
-    title: "Diagnose the drag",
-    description: "We look at the workflow as it actually runs and identify where the delay or friction is being created.",
-    deliverables: ["Workflow diagnosis", "Operational notes", "Priority bottleneck"],
-  },
-  {
-    number: "02",
-    title: "Design the fix",
-    description: "The fix is scoped around the exact process problem, the practical workflow, and what your team will need to run it confidently.",
-    deliverables: ["Solution design", "Scope outline", "Risk view"],
-  },
-  {
-    number: "03",
-    title: "Build and hand over",
-    description: "The finished system should move faster, feel cleaner, and be understood by the people who have to rely on it after launch.",
-    deliverables: ["Working workflow", "Documentation", "Handover"],
-  },
+const stages = [
+  { number: "01", title: "Map the actual process", body: "We identify what starts the work, who touches it, which tools are involved and where it currently waits." },
+  { number: "02", title: "Design the workflow", body: "We define the triggers, data checks, business rules, integrations, approvals and exception paths before building." },
+  { number: "03", title: "Build and test", body: "We connect the systems, test realistic scenarios and verify what happens when information is missing or a step fails." },
+  { number: "04", title: "Hand over and support", body: "Your team receives a working process, operating notes and visibility into execution. Ongoing support is scoped separately." },
 ];
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
 export function Process() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      const section = sectionRef.current;
-      if (!section) return;
-
-      gsap.fromTo(
-        section.querySelectorAll('[data-animate="entry"]'),
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.75,
-          ease: "expo.out",
-          stagger: 0.08,
-          scrollTrigger: {
-            trigger: section,
-            start: "top 80%",
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section
-      id="how-i-work"
-      ref={sectionRef}
-      className="section-padding bg-muted/30"
-      aria-labelledby="process-heading"
-    >
+    <section id="how-i-work" className="border-y border-border bg-muted/60 py-20 sm:py-24" aria-labelledby="process-heading">
       <div className="container-custom">
         <div className="max-w-3xl">
-          <div data-animate="entry" className="section-kicker">How I work</div>
-          <h2 id="process-heading" data-animate="entry" className="mt-6 section-title">
-            How I work.
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">How an engagement works</p>
+          <h2 id="process-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+            Understand it. Engineer it. Prove it works.
           </h2>
-          <p data-animate="entry" className="mt-6 max-w-2xl section-body">
-            Leo Pisha starts by finding where the process is slowing down. The work is scoped around the part of the workflow that is actually causing the delay.
-          </p>
         </div>
-
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {steps.map((step) => (
-            <article key={step.number} data-animate="entry" className="premium-surface flex h-full flex-col p-7 lg:p-8">
-              <div className="flex items-center justify-between border-b border-border/70 pb-5">
-                <span className="font-heading text-4xl text-foreground">{step.number}</span>
-                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">Engagement step</span>
-              </div>
-              <h3 className="mt-6 font-heading text-3xl leading-tight text-foreground">{step.title}</h3>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">{step.description}</p>
-              <div className="mt-6 flex flex-wrap gap-2.5">
-                {step.deliverables.map((deliverable) => (
-                  <span key={deliverable} className="rounded-full border border-border/70 bg-background/80 px-4 py-2 text-xs font-medium uppercase tracking-[0.16em] text-foreground/75">
-                    {deliverable}
-                  </span>
-                ))}
-              </div>
+        <div className="mt-12 grid gap-0 border-y border-border sm:grid-cols-2 lg:grid-cols-4">
+          {stages.map((stage) => (
+            <article key={stage.number} className="border-b border-border py-6 sm:px-5 sm:odd:border-r lg:border-b-0 lg:border-r lg:px-6 lg:first:pl-0 lg:last:border-r-0 lg:last:pr-0">
+              <p className="text-xs font-semibold tabular-nums text-accent">{stage.number}</p>
+              <h3 className="mt-4 font-heading text-xl font-semibold text-foreground">{stage.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{stage.body}</p>
             </article>
           ))}
         </div>
-
-        <div data-animate="entry" className="mt-10 flex flex-col gap-4 rounded-[1.5rem] border border-border/75 bg-background/80 px-6 py-6 sm:flex-row sm:items-center sm:justify-between lg:px-8">
-          <div>
-            <p className="text-sm font-medium text-foreground">The first conversation is about the workflow, not the tool.</p>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">That keeps the work practical and tied to the real problem inside the business.</p>
-          </div>
-          <Link href="https://calendly.com/leopishaagency/new-meeting" className="text-sm font-semibold uppercase tracking-[0.18em] text-accent transition-colors duration-200 hover:text-accent/85">
-            Book a consultation
+        <div className="mt-8">
+          <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex items-center border-b border-accent pb-1 text-sm font-semibold text-foreground transition-colors hover:text-accent">
+            Talk through one workflow <span className="ml-2" aria-hidden="true">↗</span>
           </Link>
         </div>
       </div>

@@ -1,214 +1,91 @@
-# Design System Master File
+# Leo Pisha Design System
 
-> **LOGIC:** When building a specific page, first check `design-system/pages/[page-name].md`.
-> If that file exists, its rules **override** this Master file.
-> If not, strictly follow the rules below.
+**Positioning:** Premium business automation and workflow engineering consultancy.
 
----
+## Visual direction
 
-**Project:** Leopisha
-**Generated:** 2026-10-14 12:17:14
-**Category:** Luxury/Premium Brand
+An editorial, confident consultancy identity. It should feel clear, composed, experienced and useful. The design should not resemble a generic AI product landing page or a dashboard template.
 
----
+- Warm ink, paper and stone foundations.
+- One restrained oxide/clay accent. No blue, violet, purple, neon or gradient accents.
+- Typography, whitespace, alignment and carefully composed information should provide visual character.
+- Use real operational examples and precise diagrams only when they improve understanding.
+- Prefer open layouts, ruled dividers and simple geometry over nested cards.
+- Motion is minimal, purposeful and never required to understand the page.
 
-## Global Rules
+## Colour system
 
-### Color Palette
+| Role | Hex |
+|---|---|
+| Primary ink | `#24231F` |
+| Secondary ink | `#34342E` |
+| Paper background | `#F3F0E8` |
+| Raised paper | `#FAF8F2` |
+| Main text | `#26251F` |
+| Muted surface | `#E9E5DB` |
+| Secondary text | `#69665D` |
+| Border | `#DCD6CA` |
+| Oxide accent | `#A45C42` |
+| Accent highlight | `#D6A18B` |
 
-| Role | Hex | CSS Variable |
-|------|-----|--------------|
-| Primary | `#1C1917` | `--color-primary` |
-| On Primary | `#FFFFFF` | `--color-on-primary` |
-| Secondary | `#44403C` | `--color-secondary` |
-| On Secondary | `#FFFFFF` | `--color-on-secondary` |
-| Accent/CTA | `#A16207` | `--color-accent` |
-| On Accent/CTA | `#FFFFFF` | `--color-on-accent` |
-| Background | `#FAFAF9` | `--color-background` |
-| Foreground | `#0C0A09` | `--color-foreground` |
-| Card | `#FFFFFF` | `--color-card` |
-| Card Foreground | `#0C0A09` | `--color-card-foreground` |
-| Muted | `#E8ECF0` | `--color-muted` |
-| Muted Foreground | `#475569` | `--color-muted-foreground` |
-| Border | `#D6D3D1` | `--color-border` |
-| Destructive | `#DC2626` | `--color-destructive` |
-| On Destructive | `#FFFFFF` | `--color-on-destructive` |
-| Ring | `#1C1917` | `--color-ring` |
+Use the accent sparingly for primary actions, small rules, active states and important links. Do not use it as a large decorative fill. The site should remain visually coherent in grayscale.
 
-**Color Notes:** Premium black + gold accent [Accent adjusted from #CA8A04]
+## Typography
 
-### Typography
+- Keep the existing Manrope heading and Inter body pairing for this refinement pass.
+- Use clear headline hierarchy and short line lengths.
+- Avoid oversized all-caps text, excessive letter spacing and generic eyebrow labels.
+- Use sentence case for headings and navigation. Use uppercase only for compact metadata labels.
 
-- **Heading Font:** Cormorant
-- **Body Font:** Montserrat
-- **Mood:** luxury, high-end, fashion, elegant, refined, premium
-- **Google Fonts:** [Cormorant + Montserrat](https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap)
+## Layout and surfaces
 
-**CSS Import:**
-```css
-@import url('https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
-```
+- Use a consistent spacing rhythm and generous but purposeful whitespace.
+- Prefer full-width editorial sections, split compositions and simple columns.
+- Cards are for genuinely grouped information, not as the default container for every section.
+- Avoid rounded-full labels, oversized rounded cards, pill buttons, glassmorphism, blurred panels and heavy layered shadows.
+- Keep radii restrained: square or subtle 4–8px corners for most components.
+- Use borders and alignment rather than drop shadows to create structure.
 
-### Spacing Variables
+## Imagery and diagrams
 
-| Token | Value | Usage |
-|-------|-------|-------|
-| `--space-xs` | `4px` / `0.25rem` | Tight gaps |
-| `--space-sm` | `8px` / `0.5rem` | Icon gaps, inline spacing |
-| `--space-md` | `16px` / `1rem` | Standard padding |
-| `--space-lg` | `24px` / `1.5rem` | Section padding |
-| `--space-xl` | `32px` / `2rem` | Large gaps |
-| `--space-2xl` | `48px` / `3rem` | Section margins |
-| `--space-3xl` | `64px` / `4rem` | Hero padding |
+- No robot artwork, abstract AI glows, generic stock photography, decorative 3D objects or fake interface screenshots.
+- Any process diagram must explain a real operating sequence in plain language.
+- Clearly label conceptual workflows as illustrative. Never imply a demonstration is a live client deployment.
+- Prefer one informative visual to multiple decorative elements.
 
-### Shadow Depths
+## Content and user journey
 
-| Level | Value | Usage |
-|-------|-------|-------|
-| `--shadow-sm` | `0 1px 2px rgba(0,0,0,0.05)` | Subtle lift |
-| `--shadow-md` | `0 4px 6px rgba(0,0,0,0.1)` | Cards, buttons |
-| `--shadow-lg` | `0 10px 15px rgba(0,0,0,0.1)` | Modals, dropdowns |
-| `--shadow-xl` | `0 20px 25px rgba(0,0,0,0.15)` | Hero images, featured cards |
+1. In the first screen, make clear what Leo Pisha builds, who it helps and what operational work it improves.
+2. Use familiar business language before technical terminology.
+3. Explain the service through recognisable problems, concrete system behaviour and what the client receives.
+4. Keep the consultancy positioning broad enough for suitable cross-industry work. Insurance is a vertical application, not the whole identity.
+5. Make every CTA and demonstration link lead to a real, tested destination.
+6. Never invent testimonials, client names, metrics, certifications, implementation timelines or guaranteed ROI.
+7. Distinguish conceptual examples, technical demonstrations and verified client deployments.
+8. Preserve useful indexed URLs, metadata, canonical tags and sitemap coverage during redesign.
 
----
+## Accessibility and motion
 
-## Component Specs
+- Respect `prefers-reduced-motion`.
+- Ensure readable colour contrast, keyboard focus and semantic heading order.
+- Avoid scroll-jacking, parallax, auto-playing decoration and layout-shifting hover effects.
+- Test at 375px, 768px, 1024px and 1440px.
+- Ensure navigation does not obscure headings or controls.
 
-### Buttons
+## Anti-patterns to remove
 
-```css
-/* Primary Button */
-.btn-primary {
-  background: #A16207;
-  color: white;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: 600;
-  transition: all 200ms ease;
-  cursor: pointer;
-}
+- Blue/purple AI gradients, glowing radial backgrounds and decorative grids.
+- Glass cards, blur, floating pills and oversized rounded panels.
+- Repeated icon cards and numbered cards that add no information.
+- Fake dashboards, fake demos, fake client proof and unsupported outcomes.
+- Generic AI language such as “unlock transformation” or “revolutionise operations”.
+- Too many CTA repetitions or decorative animation.
 
-.btn-primary:hover {
-  opacity: 0.9;
-  transform: translateY(-1px);
-}
+## Definition of done
 
-/* Secondary Button */
-.btn-secondary {
-  background: transparent;
-  color: #1C1917;
-  border: 2px solid #1C1917;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-weight: 600;
-  transition: all 200ms ease;
-  cursor: pointer;
-}
-```
-
-### Cards
-
-```css
-.card {
-  background: #FAFAF9;
-  border-radius: 12px;
-  padding: 24px;
-  box-shadow: var(--shadow-md);
-  transition: all 200ms ease;
-  cursor: pointer;
-}
-
-.card:hover {
-  box-shadow: var(--shadow-lg);
-  transform: translateY(-2px);
-}
-```
-
-### Inputs
-
-```css
-.input {
-  padding: 12px 16px;
-  border: 1px solid #E2E8F0;
-  border-radius: 8px;
-  font-size: 16px;
-  transition: border-color 200ms ease;
-}
-
-.input:focus {
-  border-color: #1C1917;
-  outline: none;
-  box-shadow: 0 0 0 3px #1C191720;
-}
-```
-
-### Modals
-
-```css
-.modal-overlay {
-  background: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-}
-
-.modal {
-  background: white;
-  border-radius: 16px;
-  padding: 32px;
-  box-shadow: var(--shadow-xl);
-  max-width: 500px;
-  width: 90%;
-}
-```
-
----
-
-## Style Guidelines
-
-**Style:** Liquid Glass
-
-**Keywords:** dynamic material, optical glass, translucency, lensing, refraction, fluid morphing, system navigation
-
-**Best For:** Apple-platform navigation, controls, and system-aligned app chrome
-
-**Key Effects:** Lensing and refraction, adaptive translucency, and fluid morph transitions aligned to Apple platform behavior
-
-### Page Pattern
-
-**Pattern Name:** Scroll-Triggered Storytelling
-
-- **Conversion Strategy:** Keep the narrative understandable without scroll-driven effects. Use progress indicator. Mobile: simplify animations. Keep DOM reading order complete; disable parallax and scroll-scrub under reduced motion. Pause scroll animation when offscreen or hidden and render each chapter in its final readable state under reduced motion.
-- **CTA Placement:** End of each chapter (mini) + Final climax CTA
-- **Section Order:** Intro hook > Chapter 1 (problem) > Chapter 2 (journey) > Chapter 3 (solution) > Climax CTA
-
----
-
-## Anti-Patterns (Do NOT Use)
-
-- ❌ Cheap visuals
-- ❌ Fast animations
-
-### Additional Forbidden Patterns
-
-- ❌ **Emojis as icons** — Use SVG icons (Heroicons, Lucide, Simple Icons)
-- ❌ **Missing cursor:pointer** — All clickable elements must have cursor:pointer
-- ❌ **Layout-shifting hovers** — Avoid scale transforms that shift layout
-- ❌ **Low contrast text** — Maintain 4.5:1 minimum contrast ratio
-- ❌ **Instant state changes** — Always use transitions (150-300ms)
-- ❌ **Invisible focus states** — Focus states must be visible for a11y
-
----
-
-## Pre-Delivery Checklist
-
-Before delivering any UI code, verify:
-
-- [ ] No emojis used as icons (use SVG instead)
-- [ ] All icons from consistent icon set (Heroicons/Lucide)
-- [ ] `cursor-pointer` on all clickable elements
-- [ ] Hover states with smooth transitions (150-300ms)
-- [ ] Light mode: text contrast 4.5:1 minimum
-- [ ] Focus states visible for keyboard navigation
-- [ ] `prefers-reduced-motion` respected
-- [ ] Responsive: 375px, 768px, 1024px, 1440px
-- [ ] No content hidden behind fixed navbars
-- [ ] No horizontal scroll on mobile
+- A visitor can explain the offer after a five-second scan of the first screen.
+- The visual system feels distinctive without relying on gradients, card effects or animation.
+- The main CTA is obvious and all secondary links work.
+- Services describe real operational problems and the systems designed to address them.
+- Mobile and desktop layouts are visually reviewed, not just build-tested.
+- Existing SEO foundations and useful URLs remain intact.

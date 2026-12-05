@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Managed Automation Operations | Leo Pisha",
+  title: "Managed Automation Operations",
   description:
-    "Leo Pisha runs and optimizes your automations. Monthly reviews, proactive improvements, priority support. You own the IP. Managed automation operations for Kenyan insurance teams.",
+    "Leo Pisha runs and optimizes your automations. Monthly reviews, proactive improvements, priority support. You own the IP. Managed automation operations for businesses in Kenya.",
   keywords: [
     "managed automation operations Kenya",
-    "insurance automation retainer Kenya",
-    "managed insurance automation services",
+    "automation retainer Kenya",
+    "managed automation services",
   ],
   openGraph: {
     title: "Managed Automation Operations | Leo Pisha",
@@ -35,7 +35,7 @@ export default function ManagedAutomationOperationsPage() {
     areaServed: "KE",
     audience: {
       "@type": "Audience",
-      audienceType: "Insurance companies, brokers, and TPAs in Kenya",
+      audienceType: "Businesses and teams operating automated workflows",
     },
     description:
       "Leo Pisha runs and optimizes your automations. Monthly reviews, proactive improvements, priority support. You own the IP.",
@@ -64,7 +64,7 @@ export default function ManagedAutomationOperationsPage() {
       <section className="section-padding bg-background">
         <div className="container-custom">
           <h1 className="font-heading font-medium text-4xl sm:text-5xl lg:text-6xl text-foreground mb-5">
-            Managed Automation Operations for Kenyan Insurers
+            Managed Automation Operations
           </h1>
           <p className="text-muted-foreground text-lg sm:text-xl leading-relaxed mb-10">
             Leo Pisha runs and optimizes your automations. Monthly reviews, proactive improvements,
@@ -72,7 +72,7 @@ export default function ManagedAutomationOperationsPage() {
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
+            <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">The problem</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Automations break when processes change</li>
@@ -82,7 +82,7 @@ export default function ManagedAutomationOperationsPage() {
               </ul>
             </div>
 
-            <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
+            <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">What we manage</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Monthly reviews</li>
@@ -95,7 +95,7 @@ export default function ManagedAutomationOperationsPage() {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 mb-12">
-            <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
+            <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Step-by-step workflow</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Monthly review of all automations</li>
@@ -105,7 +105,7 @@ export default function ManagedAutomationOperationsPage() {
               </ul>
             </div>
 
-            <div className="bg-card border border-border-soft rounded-2xl p-7 lg:p-9">
+            <div className="bg-card border border-border-soft rounded-lg p-7 lg:p-9">
               <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Outcomes</h3>
               <ul className="space-y-3 text-muted-foreground text-base leading-relaxed">
                 <li>Automations that keep performing</li>
@@ -116,7 +116,7 @@ export default function ManagedAutomationOperationsPage() {
             </div>
           </div>
 
-          <div className="mt-12 bg-card border border-border-soft rounded-2xl p-8 lg:p-10">
+          <div className="mt-12 bg-card border border-border-soft rounded-lg p-8 lg:p-10">
             <h3 className="font-heading font-semibold text-xl text-foreground mb-4">Frequently asked questions</h3>
             <div className="space-y-4">
               <div className="border-b border-border/70 pb-4">
@@ -136,12 +136,12 @@ export default function ManagedAutomationOperationsPage() {
 
           <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="https://calendly.com/leopishaagency/new-meeting">
-              <button className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-on-primary rounded-2xl font-medium hover:bg-primary/90 transition-colors">
+              <button className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-on-primary rounded-lg font-medium hover:bg-primary/90 transition-colors">
                 Book a Discovery Call
               </button>
             </Link>
             <Link href="/case-studies">
-              <button className="inline-flex items-center justify-center px-8 py-3.5 border border-border-soft rounded-2xl font-medium text-foreground hover:border-accent/50 hover:bg-accent/5 hover:text-accent transition-colors">
+              <button className="inline-flex items-center justify-center px-8 py-3.5 border border-border-soft rounded-lg font-medium text-foreground hover:border-accent/50 hover:bg-accent/5 hover:text-accent transition-colors">
                 View Case Studies
               </button>
             </Link>

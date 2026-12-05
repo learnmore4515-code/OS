@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Resources | Leo Pisha",
+  title: "Resources",
   description:
     "Practical guides to help Kenyan businesses automate repetitive work and decide where automation fits — from workflow diagnosis to hands-on implementation.",
   openGraph: {
@@ -30,7 +30,7 @@ export default function ResourcesPage() {
         </p>
 
         <div className="grid md:grid-cols-2 gap-8 mb-16">
-          <article className="bg-card border border-border-soft rounded-2xl p-8 lg:p-10">
+          <article className="bg-card border border-border-soft rounded-lg p-8 lg:p-10">
             <h2 className="font-heading font-semibold text-xl text-foreground mb-3">
               Workflow Automation for Small Businesses in Kenya
             </h2>
@@ -47,7 +47,7 @@ export default function ResourcesPage() {
           </article>
         </div>
 
-        <div className="bg-muted/30 border border-border-soft rounded-2xl p-8 lg:p-12">
+        <div className="bg-muted/30 border border-border-soft rounded-lg p-8 lg:p-12">
           <h2 className="font-heading font-semibold text-xl text-foreground mb-4">
             Where to start
           </h2>
@@ -58,12 +58,12 @@ export default function ResourcesPage() {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="https://calendly.com/leopishaagency/new-meeting">
-              <button className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-on-primary rounded-2xl font-medium hover:bg-primary/90 transition-colors">
+              <button className="inline-flex items-center justify-center px-8 py-3.5 bg-primary text-on-primary rounded-lg font-medium hover:bg-primary/90 transition-colors">
                 Book a Discovery Call
               </button>
             </Link>
             <Link href="/services/automation-diagnosis">
-              <button className="inline-flex items-center justify-center px-8 py-3.5 border border-border-soft rounded-2xl font-medium text-foreground hover:border-accent/50 hover:bg-accent/5 hover:text-accent transition-colors">
+              <button className="inline-flex items-center justify-center px-8 py-3.5 border border-border-soft rounded-lg font-medium text-foreground hover:border-accent/50 hover:bg-accent/5 hover:text-accent transition-colors">
                 Learn About Diagnosis
               </button>
             </Link>

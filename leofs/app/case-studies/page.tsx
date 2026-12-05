@@ -2,18 +2,18 @@ import { Metadata } from "next";
 import { CaseStudiesIndex } from "@/components/case-studies/CaseStudiesIndex";
 
 export const metadata: Metadata = {
-  title: "Insurance Automation Case Studies | Leo Pisha",
+  title: "Automation Work and Demonstrations",
   description:
-    "Real results from insurance leaders who automated their claims, underwriting, and customer operations. See how we reduced processing times and improved outcomes.",
+    "Client case studies are not public yet. This page explains how implementation work and technical demonstrations will be documented without presenting demonstrations as client results.",
   keywords: [
-    "insurance automation case studies Kenya",
-    "claims automation case studies Kenya",
-    "insurance automation results Kenya",
+    "automation implementation examples Kenya",
+    "workflow automation demonstrations",
+    "business process automation examples",
   ],
   openGraph: {
-    title: "Insurance Automation Case Studies | Leo Pisha",
+    title: "Automation Work and Demonstrations | Leo Pisha",
     description:
-      "Real results from insurance leaders who automated their claims, underwriting, and customer operations.",
+      "Client case studies and technical demonstrations from Leo Pisha.",
     type: "website",
     url: "https://www.leopisha.co.ke/case-studies",
   },
