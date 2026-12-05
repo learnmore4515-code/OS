@@ -11,6 +11,8 @@ export const metadata: Metadata = {
   },
   description: "Leo Pisha designs and implements business automation systems, connecting workflows, documents and software so operational work moves with less manual coordination.",
   keywords: [
+    "leopisha",
+    "Leo Pisha",
     "AI automation consultancy Kenya",
     "business process automation Kenya",
     "workflow automation services",
