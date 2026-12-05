@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Workflow Automation Company Kenya | Leo Pisha",
   description:
-    "Leo Pisha is a workflow automation company in Kenya. We build systems that route requests, collect documents, manage approvals and connect your tools — so routine work stops getting stuck.",
+    "Leo Pisha is a workflow automation company in Kenya. We build systems that route requests, collect documents, manage approvals and connect your tools so routine work stops getting stuck.",
   keywords: [
     "workflow automation company kenya",
     "workflow automation services kenya",
@@ -24,44 +24,8 @@ export const metadata: Metadata = {
 };
 
 export default function WorkflowAutomationKenyaPage() {
-  const serviceJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType: "Workflow Automation",
-    provider: {
-      "@type": "Organization",
-      name: "Leo Pisha",
-      url: "https://www.leopisha.co.ke",
-    },
-    areaServed: "KE",
-    audience: {
-      "@type": "Audience",
-      audienceType: "Kenyan businesses and teams with manual repetitive workflows",
-    },
-    description:
-      "Workflow automation systems: request routing, document collection, approval management and systems integration for Kenyan companies.",
-  };
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.leopisha.co.ke/" },
-      { "@type": "ListItem", position: 2, name: "Services", item: "https://www.leopisha.co.ke/services" },
-      { "@type": "ListItem", position: 3, name: "Workflow Automation Kenya", item: "https://www.leopisha.co.ke/services/workflow-automation-kenya" },
-    ],
-  };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+    <main className="bg-background">
       <section className="border-b border-border bg-primary py-24 pt-32 text-on-primary sm:py-28 sm:pt-36">
         <div className="container-custom">
           <div className="max-w-3xl">
@@ -80,34 +44,54 @@ export default function WorkflowAutomationKenyaPage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-24" aria-labelledby="problems-heading">
+      <section className="py-20 sm:py-24" aria-labelledby="what-is-heading">
         <div className="container-custom">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">What we solve</p>
-            <h2 id="problems-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
-              Five workflow bottlenecks we fix
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">What this is</p>
+            <h2 id="what-is-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              Workflow automation means work moves without being chased
             </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              In most offices, work moves by memory and follow-up. Someone sends a request, then remembers to check on it. Someone forwards an email, then hopes the right person saw it. Approvals depend on who is in the office and who has seen the message.
+            </p>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              Workflow automation means designing a system that handles the movement of work for you. A request is logged when it arrives, routed to the right person, tracked until it is done, and connected to the tools you already use. Everyone can see where each item is and who it is waiting on.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-muted/60 py-20 sm:py-24" aria-labelledby="problems-heading">
+        <div className="container-custom">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">The problems we fix</p>
+            <h2 id="problems-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              Five workflow bottlenecks
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              Common situations in Kenyan offices where work gets stuck.
+            </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 title: "Requests sit in an inbox",
-                body: "WhatsApp, email and web requests arrive but someone sorts them by hand. We route them to the right person automatically.",
+                body: "WhatsApp, email and web requests arrive but someone sorts and assigns them by hand. We capture them and route them to the right person, with a reminder if nothing happens within the agreed time.",
               },
               {
                 title: "Missing documents stall work",
-                body: "Teams chase IDs, certificates and invoices by phone and email. We build request and reminder workflows so nothing waits on paperwork.",
+                body: "Teams chase IDs, certificates and invoices by phone and email. We build a request and reminder flow so nothing waits on paperwork.",
               },
               {
                 title: "Data entered twice",
-                body: "The same customer details get typed into spreadsheets, inboxes and business software. We connect your tools so data updates once, everywhere.",
+                body: "The same customer details get typed into spreadsheets, inboxes and business software. We connect your tools so information updates once, everywhere.",
               },
               {
                 title: "Approvals stall between teams",
-                body: "Work crosses departments but no one owns the handoff. We give every step a clear owner and visible status.",
+                body: "Work crosses departments but no one owns the handoff. We give every step a clear owner and a visible status.",
               },
               {
-                title: "Off-the-shelf software doesn't fit",
+                title: "Off-the-shelf software does not fit",
                 body: "Standard tools force you to change your process. We build around how your business actually works.",
               },
             ].map((item, index) => (
@@ -120,43 +104,113 @@ export default function WorkflowAutomationKenyaPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-muted/60 py-16 sm:py-20">
-        <div className="container-custom grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Why Leo Pisha</p>
-            <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">Engineered for your process.</h2>
+      <section className="py-20 sm:py-24" aria-labelledby="how-it-works2-heading">
+        <div className="container-custom">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">How we work</p>
+            <h2 id="how-it-works2-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              Three steps from process to system
+            </h2>
           </div>
-          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            <div>
-              <h3 className="font-semibold text-foreground">Human oversight</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Sensitive decisions, uncertain documents and exceptions go to a person.</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-foreground">You own it</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">The systems we build belong to you. No vendor lock-in.</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-foreground">Visible execution</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Every step has a clear owner and known status.</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-foreground">Kenya-based</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">We understand how Kenyan businesses actually operate.</p>
-            </div>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                title: "1. We look at your process",
+                body: "We map how work moves through your business today — where it starts, where it waits and who touches it — before anything is built.",
+              },
+              {
+                title: "2. We build the system",
+                body: "We design and build the workflow that handles routine steps: requests, documents, approvals and connections between your tools.",
+              },
+              {
+                title: "3. We hand it over",
+                body: "You get a working system your team can run, with documentation, training and support so you are not left figuring it out alone.",
+              },
+            ].map((item, index) => (
+              <article key={item.title} className="border border-border rounded-lg p-6">
+                <h3 className="font-heading text-xl font-semibold text-foreground mb-2">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 sm:py-24">
-        <div className="container-custom flex flex-col gap-7 border-t border-border pt-10 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Start with one process</p>
-            <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">Bring us the work your team handles manually.</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">We will look at how it works today and tell you honestly whether automation is worth doing.</p>
+      <section className="border-y border-border bg-muted/60 py-20 sm:py-24" aria-labelledby="why-leo-pisha-heading">
+        <div className="container-custom">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Why Leo Pisha</p>
+            <h2 id="why-leo-pisha-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              Engineered for your process
+            </h2>
           </div>
-          <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex shrink-0 items-center justify-center bg-primary px-7 py-4 text-sm font-semibold text-on-primary transition-colors hover:bg-secondary">Book a free consultation <span className="ml-3" aria-hidden="true">&#8599;</span></Link>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            { [
+              {
+                title: "Human oversight",
+                body: "Sensitive decisions, uncertain documents and exceptions go to a person.",
+              },
+              {
+                title: "You own it",
+                body: "The systems we build belong to you. No vendor lock-in.",
+              },
+              {
+                title: "Visible execution",
+                body: "Every step has a clear owner and known status.",
+              },
+              {
+                title: "Kenya-based",
+                body: "We understand how Kenyan businesses actually operate.",
+              },
+            ].map((item, index) => (
+              <div key={item.title} className="border border-border rounded-lg p-6">
+                <h3 className="font-semibold text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
-    </>
+
+      <section className="py-20 sm:py-24" aria-labelledby="faq-heading">
+        <div className="container-custom">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Questions</p>
+            <h2 id="faq-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              Frequently asked questions
+            </h2>
+          </div>
+          <div className="mt-10 space-y-6">
+            { [
+              {
+                q: "Which workflows can be automated?",
+                a: "Anything repeatable: document collection, request routing, approvals and syncing data between tools. If your team does the same steps over and over, it is a candidate.",
+              },
+              {
+                q: "Will this replace my staff?",
+                a: "No. It handles routine steps. Your people handle decisions, exceptions and customer conversations.",
+              },
+              {
+                q: "How long does it take?",
+                a: "It depends on the process. We establish the scope before agreeing to a delivery plan, so you know the timeline before anything is built.",
+              },
+              {
+                q: "Do you sell off-the-shelf software?",
+                a: "No. We build systems around your process. You own what we build, and there is no vendor lock-in.",
+              },
+            ].map((item, index) => (
+              <div key={item.q} className="border-b border-border/70 pb-6">
+                <p className="font-medium text-foreground">{item.q}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex shrink-0 items-center justify-center bg-primary px-7 py-4 text-sm font-semibold text-on-primary transition-colors hover:bg-secondary">Book a free consultation <span className="ml-3" aria-hidden="true">&#8599;</span></Link>
+            <Link href="/workflows" className="inline-flex items-center justify-center px-8 py-3.5 border border-border-soft rounded-lg font-medium text-foreground hover:border-accent/50 hover:bg-accent/5 hover:text-accent transition-colors">View example workflows</Link>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

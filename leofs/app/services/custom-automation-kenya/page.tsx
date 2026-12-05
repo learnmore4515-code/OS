@@ -24,44 +24,8 @@ export const metadata: Metadata = {
 };
 
 export default function CustomAutomationKenyaPage() {
-  const serviceJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType: "Custom Automation Solutions",
-    provider: {
-      "@type": "Organization",
-      name: "Leo Pisha",
-      url: "https://www.leopisha.co.ke",
-    },
-    areaServed: "KE",
-    audience: {
-      "@type": "Audience",
-      audienceType: "Kenyan businesses needing automation built around their process",
-    },
-    description:
-      "Custom automation solutions: systems integration and workflow engineering built around how Kenyan businesses actually operate.",
-  };
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.leopisha.co.ke/" },
-      { "@type": "ListItem", position: 2, name: "Services", item: "https://www.leopisha.co.ke/services" },
-      { "@type": "ListItem", position: 3, name: "Custom Automation Solutions Kenya", item: "https://www.leopisha.co.ke/services/custom-automation-kenya" },
-    ],
-  };
-
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+    <main className="bg-background">
       <section className="border-b border-border bg-primary py-24 pt-32 text-on-primary sm:py-28 sm:pt-36">
         <div className="container-custom">
           <div className="max-w-3xl">
@@ -80,30 +44,47 @@ export default function CustomAutomationKenyaPage() {
         </div>
       </section>
 
-      <section className="py-20 sm:py-24" aria-labelledby="approach-heading">
+      <section className="py-20 sm:py-24" aria-labelledby="what-is-heading">
         <div className="container-custom">
           <div className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">How we work</p>
-            <h2 id="approach-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
-              Built around your process
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">What this is</p>
+            <h2 id="what-is-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              Automation built around your actual process
             </h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-              Standard tools force you to change your process to fit them. We do the opposite — we map your workflow first, then build a system that fits it.
+              Off-the-shelf software assumes every business works the same way. It forces your team to change how they work to fit the tool — spreadsheets as workarounds, manual steps around the edges, processes that do not quite match reality.
+            </p>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              We do the opposite. We look at how your business actually works, then build a system that fits it. The requests, documents, approvals and tool connections are designed around your process, not the other way around.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-border bg-muted/60 py-20 sm:py-24" aria-labelledby="what-we-build-heading">
+        <div className="container-custom">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">What we build</p>
+            <h2 id="what-we-build-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              Custom systems for Kenyan businesses
+            </h2>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+              Each one is built around how your business operates.
             </p>
           </div>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {[
               {
                 title: "Systems integration",
-                body: "Spreadsheets, inboxes and business software share information automatically. No duplicate entry.",
+                body: "Spreadsheets, inboxes and business software share information automatically. When something changes in one place, it updates everywhere — no duplicate entry.",
               },
               {
                 title: "Request routing",
-                body: "WhatsApp, email and web requests are captured and sent to the right person — no more inquiries lost in an inbox.",
+                body: "WhatsApp, email and web requests are captured and sent to the right person or team. No more inquiries lost in an inbox.",
               },
               {
                 title: "Approval workflows",
-                body: "Every step has a clear owner. Work moves between teams without stalling.",
+                body: "Every step has a clear owner. Work moves between teams with a visible status, so nothing stalls.",
               },
             ].map((item, index) => (
               <article key={item.title} className="border border-border rounded-lg p-6">
@@ -115,39 +96,105 @@ export default function CustomAutomationKenyaPage() {
         </div>
       </section>
 
-      <section className="border-y border-border bg-muted/60 py-16 sm:py-20">
-        <div className="container-custom grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Why Leo Pisha</p>
-            <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">Your process, engineered.</h2>
+      <section className="py-20 sm:py-24" aria-labelledby="how-it-works-heading">
+        <div className="container-custom">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">How we work</p>
+            <h2 id="how-it-works-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              Three steps from process to system
+            </h2>
           </div>
-          <div className="grid gap-x-8 gap-y-6 sm:grid-cols-2">
-            <div>
-              <h3 className="font-semibold text-foreground">No vendor lock-in</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">The systems we build belong to you.</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-foreground">Human oversight</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Sensitive decisions go to a person. Automation handles the routine.</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-foreground">Kenya-based</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">We understand how Kenyan businesses actually operate.</p>
-            </div>
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                title: "1. We look at your process",
+                body: "We map how work moves through your business today — where it starts, where it waits and who touches it — before anything is built.",
+              },
+              {
+                title: "2. We build the system",
+                body: "We design and build a system around your actual process, your tools and how your team makes decisions.",
+              },
+              {
+                title: "3. We hand it over",
+                body: "You get a working system your team can run, with documentation, training and support so you are not left figuring it out alone.",
+              },
+            ].map((item, index) => (
+              <article key={item.title} className="border border-border rounded-lg p-6">
+                <h3 className="font-heading text-xl font-semibold text-foreground mb-2">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="py-20 sm:py-24">
-        <div className="container-custom flex flex-col gap-7 border-t border-border pt-10 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Start with one process</p>
-            <h2 className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">Bring us the work your team handles manually.</h2>
-            <p className="mt-4 text-base leading-relaxed text-muted-foreground">We will look at how it works today and tell you honestly whether automation is worth doing.</p>
+      <section className="border-y border-border bg-muted/60 py-20 sm:py-24" aria-labelledby="why-leo-pisha-heading">
+        <div className="container-custom">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Why Leo Pisha</p>
+            <h2 id="why-leo-pisha-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              Your process, engineered
+            </h2>
           </div>
-          <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex shrink-0 items-center justify-center bg-primary px-7 py-4 text-sm font-semibold text-on-primary transition-colors hover:bg-secondary">Book a free consultation <span className="ml-3" aria-hidden="true">&#8599;</span></Link>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            { [
+              {
+                title: "No vendor lock-in",
+                body: "The systems we build belong to you.",
+              },
+              {
+                title: "Human oversight",
+                body: "Sensitive decisions go to a person. Automation handles the routine.",
+              },
+              {
+                title: "Kenya-based",
+                body: "We understand how Kenyan businesses actually operate.",
+              },
+            ].map((item, index) => (
+              <div key={item.title} className="border border-border rounded-lg p-6">
+                <h3 className="font-semibold text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
-    </>
+
+      <section className="py-20 sm:py-24" aria-labelledby="faq-heading">
+        <div className="container-custom">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Questions</p>
+            <h2 id="faq-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              Frequently asked questions
+            </h2>
+          </div>
+          <div className="mt-10 space-y-6">
+            { [
+              {
+                q: "Why not use off-the-shelf software?",
+                a: "Standard tools force you to change your process to fit them. We build around your process instead.",
+              },
+              {
+                q: "Will this replace my staff?",
+                a: "No. It handles routine steps. Your people handle decisions, exceptions and customer conversations.",
+              },
+              {
+                q: "Do you sell off-the-shelf software?",
+                a: "No. We build systems around your process. You own what we build, and there is no vendor lock-in.",
+              },
+            ].map((item, index) => (
+              <div key={item.q} className="border-b border-border/70 pb-6">
+                <p className="font-medium text-foreground">{item.q}</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-16 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex shrink-0 items-center justify-center bg-primary px-7 py-4 text-sm font-semibold text-on-primary transition-colors hover:bg-secondary">Book a free consultation <span className="ml-3" aria-hidden="true">&#8599;</span></Link>
+            <Link href="/workflows" className="inline-flex items-center justify-center px-8 py-3.5 border border-border-soft rounded-lg font-medium text-foreground hover:border-accent/50 hover:bg-accent/5 hover:text-accent transition-colors">View example workflows</Link>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
