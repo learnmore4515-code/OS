@@ -1,137 +1,99 @@
-"use client";
-
-import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
-import { gsap } from "gsap";
+
+const flow = [
+  {
+    number: "01",
+    label: "Request arrives",
+    detail: "A new client request comes in by form, email or document upload.",
+  },
+  {
+    number: "02",
+    label: "Information is captured",
+    detail: "Details and attached documents are recorded against the case, ready to be acted on.",
+  },
+  {
+    number: "03",
+    label: "Validated and processed",
+    detail: "Required fields and documents are checked against your rules before anything moves forward.",
+  },
+  {
+    number: "04",
+    label: "Applications are updated",
+    detail: "Connected tools receive the status and details automatically — no re-typing or duplicate entry.",
+  },
+  {
+    number: "05",
+    label: "Human approval",
+    detail: "Exceptions and sensitive decisions are routed to a person. People stay in control of the calls that matter.",
+  },
+  {
+    number: "06",
+    label: "Outcome is recorded",
+    detail: "The result is saved and the requester is notified, so nothing is lost or forgotten.",
+  },
+  {
+    number: "07",
+    label: "Exceptions handled",
+    detail: "Failed steps are retried and anything unresolved is flagged for attention. The process is observable and recoverable.",
+  },
+];
 
 export function Hero() {
-  const heroRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      const hero = heroRef.current;
-      if (!hero) return;
-
-      gsap.fromTo(
-        hero.querySelectorAll('[data-animate="fade-up"]'),
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.08,
-          duration: 0.75,
-          ease: "expo.out",
-        }
-      );
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section
-      ref={heroRef}
-      className="relative overflow-hidden bg-primary pt-32 pb-24 text-on-primary sm:pt-36 lg:pt-40 lg:pb-32"
-      aria-labelledby="hero-heading"
-    >
-      <div className="absolute inset-0 opacity-50 premium-grid" aria-hidden="true" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgb(216_192_138_/_0.18),_transparent_42%)]" aria-hidden="true" />
-      <div className="absolute left-0 top-0 h-px w-full bg-gradient-to-r from-transparent via-accent/50 to-transparent" aria-hidden="true" />
-
+    <section className="bg-primary pb-20 pt-32 text-on-primary sm:pt-36 lg:pb-28 lg:pt-40" aria-labelledby="hero-heading">
       <div className="container-custom relative">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)] lg:items-end">
-          <div className="max-w-4xl">
-            <div
-              data-animate="fade-up"
-              className="section-kicker border-white/10 bg-white/5 text-on-primary/70"
-            >
-              Insurance workflow automation
-            </div>
-
-            <h1
-              id="hero-heading"
-              data-animate="fade-up"
-              className="mt-8 max-w-4xl font-heading text-4xl leading-[1] tracking-tight text-on-primary sm:text-5xl lg:text-[4.5rem] xl:text-[5rem]"
-            >
-              Leo Pisha helps businesses improve operations through workflow automation.
-            </h1>
-
-            <p
-              data-animate="fade-up"
-              className="mt-8 max-w-2xl text-lg leading-relaxed text-on-primary/72 sm:text-xl"
-            >
-              When claims are slow, underwriting takes too long, or follow-up slips, Leo Pisha helps businesses fix the workflow behind it and automate the steps that keep wasting time.
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1.08fr)_minmax(350px,0.92fr)] lg:items-center">
+          <div className="max-w-3xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-soft">
+              Business automation consultancy · Nairobi, Kenya
             </p>
-
-            <div
-              data-animate="fade-up"
-              className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
-            >
-              <Link href="https://calendly.com/leopishaagency/new-meeting">
-                <Button size="xl" className="min-w-[240px]">
-                  Book a consultation
-                </Button>
+            <h1 id="hero-heading" className="mt-7 max-w-3xl font-heading text-4xl font-semibold leading-[1.04] tracking-tight text-on-primary sm:text-5xl lg:text-[4.35rem]">
+              Make your business operations run with less manual work.
+            </h1>
+            <p className="mt-7 max-w-2xl text-lg leading-relaxed text-on-primary/75 sm:text-xl">
+              Leo Pisha is an industry-independent business automation consultancy based in Nairobi, Kenya. We design and build automation systems that connect your tools, move information between teams, and handle repetitive operational work reliably — with people staying in control of the decisions that matter.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex min-h-13 items-center justify-center bg-accent px-7 py-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-soft">
+                Discuss an Automation Project
               </Link>
-              <Link
-                href="#how-i-work"
-                className="inline-flex items-center text-sm font-semibold uppercase tracking-[0.18em] text-on-primary/68 transition-colors duration-200 hover:text-on-primary"
-              >
-                See how I work
+              <Link href="/workflows" className="inline-flex min-h-13 items-center justify-center border border-white/25 px-7 py-4 text-sm font-semibold text-on-primary transition-colors hover:border-white/60 hover:bg-white/5">
+                See How Automation Works <span className="ml-3" aria-hidden="true">↗</span>
               </Link>
             </div>
-
-            <div
-              data-animate="fade-up"
-              className="mt-10 grid gap-4 text-sm text-on-primary/68 sm:grid-cols-3"
-            >
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-                <p className="font-medium text-on-primary">Claims and underwriting first</p>
-                <p className="mt-1 text-on-primary/62">That is usually where manual work costs the most time and creates the most friction.</p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-                <p className="font-medium text-on-primary">Built around your workflow</p>
-                <p className="mt-1 text-on-primary/62">I start with the part of the process that is breaking, then design the automation around that.</p>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-5 py-4">
-                <p className="font-medium text-on-primary">Made to be used after launch</p>
-                <p className="mt-1 text-on-primary/62">The handover matters. Your team should know what is running, what it does, and why it is there.</p>
-              </div>
+            <div className="mt-9 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/15 pt-5 text-xs font-medium uppercase tracking-[0.12em] text-on-primary/55">
+              <span>Business automation Kenya</span>
+              <span>Business process automation Kenya</span>
+              <span>Workflow automation Nairobi</span>
+              <span>Systems integration</span>
             </div>
           </div>
 
-          <aside
-            data-animate="fade-up"
-            className="relative overflow-hidden rounded-[1.5rem] border border-white/10 bg-[linear-gradient(180deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02))] p-7 text-left text-on-primary shadow-2xl shadow-black/20 backdrop-blur-sm lg:p-8"
-          >
-            <div className="absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-accent/65 to-transparent" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-[0.24em] text-accent-soft">Where Leo Pisha looks first</p>
-            <h2 className="mt-5 font-heading text-[1.7rem] leading-tight text-on-primary sm:text-[2rem]">
-              Where the work gets stuck, who is waiting on it, and what the client ends up feeling.
-            </h2>
-            <div className="mt-8 space-y-5 text-sm text-on-primary/70">
-              <div className="border-l border-accent/40 pl-4">
-                <p className="font-medium text-on-primary">Claims that wait for the next step</p>
-                <p className="mt-1">Documents move, teams wait, and response time stretches longer than it should.</p>
+          <aside className="border border-white/15 bg-primary p-6 sm:p-8" aria-label="Illustrative workflow demonstration">
+            <div className="flex items-start justify-between gap-4 border-b border-white/15 pb-5">
+              <div>
+                <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-accent-soft">How automation works</p>
+                <h2 className="mt-2 font-heading text-2xl font-semibold text-on-primary sm:text-3xl">One request, handled end to end</h2>
               </div>
-              <div className="border-l border-accent/40 pl-4">
-                <p className="font-medium text-on-primary">Underwriting that depends on back-and-forth</p>
-                <p className="mt-1">The queue gets longer when too much of the work still depends on people chasing updates by hand.</p>
-              </div>
-              <div className="border-l border-accent/40 pl-4">
-                <p className="font-medium text-on-primary">Client requests that fall through the cracks</p>
-                <p className="mt-1">What looks like a service problem from the outside is often a workflow problem inside the business.</p>
-              </div>
+              <span className="shrink-0 border border-white/20 px-2.5 py-1 text-[0.62rem] uppercase tracking-[0.12em] text-on-primary/55">Illustrative</span>
             </div>
-            <div className="mt-8 rounded-2xl border border-white/10 bg-black/10 p-5">
-              <p className="text-xs uppercase tracking-[0.22em] text-on-primary/45">Consultation focus</p>
-              <p className="mt-3 text-base leading-relaxed text-on-primary/78">
-                In the first session, we map the delay, identify the repeated manual steps, and decide whether automation is the right fix.
-              </p>
-            </div>
+            <ol className="mt-6 space-y-5">
+              {flow.map((step, index) => (
+                <li key={step.number} className="grid grid-cols-[2rem_1fr] gap-4 items-start">
+                  <div className="flex flex-col items-center">
+                    <span className="flex h-8 w-8 items-center justify-center border border-accent/60 text-xs font-semibold text-accent-soft">{step.number}</span>
+                    {index < flow.length - 1 && <span className="mt-2 w-px flex-1 bg-white/20" aria-hidden="true" />}
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold text-on-primary">{step.label}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-on-primary/55">{step.detail}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-6 border-t border-white/15 pt-4 text-xs leading-relaxed text-on-primary/40">
+              This is an illustrative workflow demonstration showing the kind of automation we design. It is not a claim of a deployed client system or measured results.
+            </p>
           </aside>
         </div>
       </div>

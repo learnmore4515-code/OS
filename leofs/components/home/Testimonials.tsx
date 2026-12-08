@@ -1,93 +1,42 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import { Card } from "@/components/ui/Card";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-const principles = [
+const engineeringStandards = [
   {
-    title: "Focus on the handoff, not just the delay",
-    body: "In insurance operations, the visible slowdown is often just the symptom. The real issue is usually in the handoff from one person, queue, or tool to the next.",
+    number: "01",
+    title: "It starts by itself",
+    body: "A new form, email, uploaded document or record can trigger the workflow. Your team should not need to open a dashboard and press a button to make routine work happen.",
   },
   {
-    title: "Built for what your team can actually use",
-    body: "A workflow is only useful if your team can rely on it after launch. Handover, visibility, and clarity matter just as much as the build.",
+    number: "02",
+    title: "It handles the next steps",
+    body: "The system checks information, applies agreed rules, updates connected tools, sends follow-ups and routes exceptions to a person.",
   },
   {
-    title: "The work should remove friction, not add complexity",
-    body: "The goal is not more automation language. The goal is a process that moves faster, responds better, and is easier to trust internally.",
+    number: "03",
+    title: "You can see what happened",
+    body: "Execution history, alerts and recovery paths make the process observable. Human decisions remain with the people authorised to make them.",
   },
 ];
 
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
 export function Testimonials() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReducedMotion) return;
-
-    const ctx = gsap.context(() => {
-      const section = sectionRef.current;
-      if (!section) return;
-
-      gsap.fromTo(
-        section.querySelectorAll('[data-animate="entry"]'),
-        { opacity: 0, y: 24 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.75,
-          ease: "expo.out",
-          stagger: 0.08,
-          scrollTrigger: {
-            trigger: section,
-            start: "top 80%",
-          },
-        }
-      );
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section
-      ref={sectionRef}
-      className="section-padding bg-background"
-      aria-labelledby="expertise-heading"
-    >
+    <section className="bg-background py-20 sm:py-24" aria-labelledby="standards-heading">
       <div className="container-custom">
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
+        <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
           <div>
-            <div data-animate="entry" className="section-kicker">How I look at the problem</div>
-            <h2 id="expertise-heading" data-animate="entry" className="mt-6 section-title max-w-xl">
-              What I pay attention to when I look at an insurance workflow.
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">How we engineer</p>
+            <h2 id="standards-heading" className="mt-5 font-heading text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+              Automation means the process runs, not just that the screen looks clever.
             </h2>
-            <p data-animate="entry" className="mt-6 max-w-xl section-body">
-              I look for the repeated steps, handoffs, and delays that keep slowing the team down and making response harder than it should be.
+            <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+              We design around the operational workflow first. A control panel is added only when people need a place to review, approve or monitor work.
             </p>
-
-            <div data-animate="entry" className="mt-10 premium-surface p-7 lg:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">What that means</p>
-              <p className="mt-4 font-heading text-3xl leading-tight text-foreground lg:text-[2.35rem]">
-                Most workflow problems show up first as slow response, missed follow-up, or too much manual work. That is usually where I start.
-              </p>
-            </div>
           </div>
-
-          <div className="grid gap-4">
-            {principles.map((item) => (
-              <Card key={item.title} data-animate="entry" className="rounded-[1.5rem] border-border/75 bg-card/92 shadow-sm">
-                <div className="p-7 lg:p-8">
-                  <h3 className="font-heading text-3xl leading-tight text-foreground">{item.title}</h3>
-                  <p className="mt-4 text-base leading-relaxed text-muted-foreground">{item.body}</p>
-                </div>
-              </Card>
+          <div className="border-t border-border">
+            {engineeringStandards.map((item) => (
+              <article key={item.number} className="grid gap-3 border-b border-border py-6 sm:grid-cols-[3rem_0.7fr_1.3fr] sm:gap-6">
+                <p className="text-sm font-semibold tabular-nums text-accent">{item.number}</p>
+                <h3 className="font-heading text-xl font-semibold text-foreground">{item.title}</h3>
+                <p className="max-w-xl text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+              </article>
             ))}
           </div>
         </div>

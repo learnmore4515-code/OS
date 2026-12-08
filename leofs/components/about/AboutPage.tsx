@@ -1,59 +1,17 @@
-"use client";
-
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-
 const principles = [
-  {
-    title: "Insurance workflows first",
-    body: "I focus on the operational bottlenecks that slow claims, underwriting, and customer response before they turn into bigger business problems.",
-  },
-  {
-    title: "Practical automation",
-    body: "The goal is not to add complexity. The goal is to reduce manual drag and leave behind a workflow your team can actually use.",
-  },
-  {
-    title: "Clear handover",
-    body: "When the work is done, the process should be documented, understandable, and easier for the business to rely on.",
-  },
+  { title: "Start with the work", body: "We begin by understanding the process, its people, systems, inputs and exceptions. Technology is selected only after the operating problem is clear." },
+  { title: "Engineer the whole workflow", body: "A useful system connects triggers, orchestration, integrations, data handling and human review. A chatbot or dashboard alone is not an operational automation system." },
+  { title: "Make it operable", body: "The system should be understandable after handover, with appropriate execution visibility, error handling and a clear path for ongoing improvement." },
 ];
-
 export function AboutPage() {
-  return (
-    <section className="min-h-screen bg-background pt-28 pb-24" aria-labelledby="about-heading">
-      <div className="container-custom">
-        <div className="max-w-4xl">
-          <div className="section-kicker">About Leo Pisha</div>
-          <h1 id="about-heading" className="mt-8 max-w-4xl font-heading text-4xl leading-tight text-foreground sm:text-5xl lg:text-6xl">
-            Leo Pisha is a workflow automation agency helping businesses improve operations.
-          </h1>
-          <p className="mt-8 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            Leo Pisha helps businesses reduce process drag in claims, underwriting, and client response. Work starts with diagnosis, continues through implementation, and ends with a workflow the business can understand and use.
-          </p>
-        </div>
-
-        <div className="mt-16 grid gap-6 lg:grid-cols-3">
-          {principles.map((item) => (
-            <article key={item.title} className="premium-surface p-7 lg:p-8">
-              <h2 className="font-heading text-3xl leading-tight text-foreground">{item.title}</h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground">{item.body}</p>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-16 max-w-4xl premium-surface p-7 lg:p-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Why this exists</p>
-          <p className="mt-5 text-lg leading-relaxed text-foreground">
-            Insurance teams usually feel the symptoms of a broken workflow before they can clearly name the cause. Delays show up in response time, queues get longer, follow-up breaks, and clients feel the friction. Leo Pisha exists to look closely at those workflows and rebuild the parts that are slowing the business down.
-          </p>
-        </div>
-
-        <div className="mt-16">
-          <Link href="https://calendly.com/leopishaagency/new-meeting">
-            <Button size="xl">Book a consultation</Button>
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
+  return <section className="min-h-screen bg-background pt-28 pb-24" aria-labelledby="about-heading">
+    <div className="container-custom">
+      <div className="max-w-4xl"><div className="section-kicker">About Leo Pisha</div><h1 id="about-heading" className="mt-8 max-w-4xl font-heading text-4xl leading-tight text-foreground sm:text-5xl lg:text-6xl">We build automation around real business operations, not technology for its own sake.</h1><p className="mt-8 max-w-3xl text-lg leading-relaxed text-muted-foreground sm:text-xl">Leo Pisha is a business automation consultancy based in Kenya, engineering intelligent automation systems for business operations across industries.</p></div>
+      <div className="mt-16 grid gap-6 lg:grid-cols-3">{principles.map((item) => <article key={item.title} className="premium-surface p-7 lg:p-8"><h2 className="font-heading text-3xl leading-tight text-foreground">{item.title}</h2><p className="mt-4 text-base leading-relaxed text-muted-foreground">{item.body}</p></article>)}</div>
+      <div className="mt-16 grid gap-8 rounded-lg border border-border/75 bg-muted/25 p-7 lg:grid-cols-[0.7fr_1.3fr] lg:p-10"><div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Our approach</p><h2 className="mt-4 font-heading text-3xl leading-tight text-foreground">Engineered for any industry.</h2></div><div><p className="text-base leading-relaxed text-muted-foreground">We specialise in what we solve and how we engineer solutions — not in any single industry. Whether the work involves documents, requests, approvals or connected systems, the same engineering methods apply: understand the process, design the workflow, build the system, verify it works.</p><p className="mt-5 text-sm leading-relaxed text-muted-foreground">Every engagement is scoped against the actual process, available systems, data sensitivity and the level of human oversight required.</p></div></div>
+      <div className="mt-16"><Link href="https://calendly.com/leopishaagency/new-meeting"><Button size="xl">Start a conversation</Button></Link></div>
+    </div>
+  </section>;
 }

@@ -10,6 +10,25 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/services/claims-automation",
+        destination: "/services",
+        permanent: true,
+      },
+      {
+        source: "/services/insurance-renewal-automation",
+        destination: "/services",
+        permanent: true,
+      },
+      {
+        source: "/services/underwriting-automation",
+        destination: "/services",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
