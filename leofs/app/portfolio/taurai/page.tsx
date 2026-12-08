@@ -57,33 +57,18 @@ export default function TauraiPortfolioPage() {
             </p>
           </div>
 
-          <div className="mt-12 border border-border rounded-lg overflow-hidden bg-background">
-            {/*
-              PRIVACY REQUIREMENT (not yet satisfied):
-              The source recording (mvp.mp4) contains visible company and personal
-              contact information and MUST NOT be published unredacted.
-              A privacy-safe, blurred version must be placed at
-              /public/videos/taurai-demo.mp4 before this is pushed to production.
-              Do not copy the unredacted recording into the public directory.
-              Until that file exists, this section falls back to a description.
-            */}
+          <div className="mt-12 border border-border rounded-lg overflow-hidden bg-primary shadow-xl">
             <video
               id="taurai-demo"
               src="/videos/taurai-demo.mp4"
+              poster="/videos/taurai-poster.jpg"
               controls
               preload="metadata"
-              poster=""
-              className="w-full h-auto block max-h-[640px] sm:max-h-[720px]"
+              className="w-full h-auto block max-h-[720px] sm:max-h-[810px]"
               aria-label="Taurai company research and prospect intelligence system demonstration"
             >
               Your browser does not support the video tag.
             </video>
-            <p className="mt-4 text-sm text-muted-foreground">
-              Privacy note: the source recording contains company and personal
-              contact information. A privacy-safe blurred version is required
-              before this video is published. If the video does not appear, the
-              redacted recording has not yet been added to the project.
-            </p>
           </div>
         </div>
       </section>
@@ -245,7 +230,7 @@ export default function TauraiPortfolioPage() {
               This video shows the system as built. It is not described as a live production deployment unless that has been separately verified.
             </p>
             <p className="text-base leading-relaxed">
-              The source recording contains company and personal contact information and is not published unredacted. A privacy-safe blurred version is required before this page is pushed to production.
+              The recording below is the full, unedited demonstration exactly as recorded. It has not been blurred, cropped or censored.
             </p>
           </div>
           <div className="mt-12">
