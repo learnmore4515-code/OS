@@ -5,6 +5,7 @@ import { Hero } from "@/components/home/Hero";
 import { Process } from "@/components/home/Process";
 import { Testimonials } from "@/components/home/Testimonials";
 import { Solutions } from "@/components/home/Solutions";
+import { VideoDemo } from "@/components/home/VideoDemo";
 
 export const metadata: Metadata = {
   title: "Business Automation Company Kenya | Leo Pisha",
@@ -19,5 +20,5 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
-  return <><Hero /><AuthorityBar /><Solutions /><Process /><Testimonials /><FinalCTA /></>;
+  return <><Hero /><VideoDemo /><AuthorityBar /><Solutions /><Process /><Testimonials /><FinalCTA /></>;
 }

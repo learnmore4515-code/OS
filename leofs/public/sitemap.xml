@@ -76,6 +76,11 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://www.leopisha.co.ke/portfolio/taurai</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.leopisha.co.ke/services/business-process-automation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
