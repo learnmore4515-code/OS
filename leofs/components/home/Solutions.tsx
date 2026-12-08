@@ -3,30 +3,30 @@ import Link from "next/link";
 const capabilities = [
   {
     number: "01",
-    title: "Business process automation",
+    title: "Business workflow automation",
     problem: "Work stalls between teams because triggers, approvals and handoffs depend on someone remembering the next step.",
     system: "Multi-step processes with conditional logic, approval routing, exception handling and background execution that run without manual coordination.",
     outcome: "Routine work moves forward on its own, with people only stepping in for decisions that need judgment.",
     link: "/services",
-    linkLabel: "See business process automation",
+    linkLabel: "See business workflow automation",
   },
   {
     number: "02",
-    title: "AI-powered business systems",
-    problem: "Information is locked in documents, messages and records that someone has to read, classify and act on by hand.",
-    system: "Practical AI for information processing, classification, extraction, decision support and knowledge retrieval — applied where it adds real operational value.",
-    outcome: "Your team spends less time processing information and more time making decisions.",
+    title: "Cross-system integrations",
+    problem: "The same information is copied between spreadsheets, inboxes and business applications because tools do not talk to each other.",
+    system: "Connections between the business applications, databases and APIs you already use, so information moves reliably across your stack.",
+    outcome: "Data stays consistent across systems without duplicate entry or manual reconciliation.",
     link: "/services",
-    linkLabel: "See AI-powered business systems",
+    linkLabel: "See cross-system integrations",
   },
   {
     number: "03",
-    title: "Systems integration",
-    problem: "The same information is copied between spreadsheets, inboxes and business applications because tools do not talk to each other.",
-    system: "Connections between business applications, databases, APIs and existing software so information moves reliably across your stack.",
-    outcome: "Data stays consistent across systems without duplicate entry or manual reconciliation.",
+    title: "Document and information processing",
+    problem: "Information is locked in documents, messages and records that someone has to read, classify and act on by hand.",
+    system: "Capture, validation, extraction and routing of incoming documents and records, using AI where it adds real operational value — not automatically.",
+    outcome: "Your team spends less time processing information and more time making decisions.",
     link: "/services",
-    linkLabel: "See systems integration",
+    linkLabel: "See document and information processing",
   },
   {
     number: "04",
@@ -41,7 +41,7 @@ const capabilities = [
     number: "05",
     title: "Custom automation systems",
     problem: "Standard software cannot handle your specific process, so workarounds and spreadsheets fill the gaps.",
-    system: "Tailored automation built around your actual process, tools and decision rules — not off-the-shelf configuration.",
+    system: "Tailored automation built around your actual process, tools and decision rules — not off-the-shelf configuration you have to bend to.",
     outcome: "A system that fits how your business actually operates.",
     link: "/services",
     linkLabel: "See custom automation systems",
@@ -58,7 +58,7 @@ export function Solutions() {
             Engineered automation, not off-the-shelf software.
           </h2>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            We design and build intelligent automation systems around real business operations — connecting tools, coordinating work and eliminating manual bottlenecks.
+            We design and build automation systems around real business operations — connecting your tools, coordinating work and eliminating manual bottlenecks.
           </p>
         </div>
         <div className="mt-12 border-t border-border">

@@ -10,11 +10,14 @@ export function FinalCTA() {
             Which task is your team still pushing forward by hand?
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-on-primary/65 sm:text-lg">
-            Bring us one repetitive workflow. We will map what happens today and identify what can be automated, what needs a human and which systems need to connect.
+            Bring us one repetitive workflow. We will map what happens today, show what can be automated, and tell you honestly whether it is worth doing.
+          </p>
+          <p className="mt-6 text-sm leading-relaxed text-on-primary/60">
+            After you book, we look at your process together, propose a system built around your actual tools and approvals, and agree on what you own and what we support.
           </p>
         </div>
         <Link href="https://calendly.com/leopishaagency/new-meeting" className="inline-flex min-h-13 items-center justify-center bg-accent px-7 py-4 text-sm font-semibold text-on-accent transition-colors hover:bg-accent-soft">
-          Discuss your workflow <span className="ml-3" aria-hidden="true">↗</span>
+          Discuss an Automation Project <span className="ml-3" aria-hidden="true">↗</span>
         </Link>
       </div>
     </section>

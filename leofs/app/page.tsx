@@ -7,8 +7,8 @@ import { Testimonials } from "@/components/home/Testimonials";
 import { Solutions } from "@/components/home/Solutions";
 
 export const metadata: Metadata = {
-  title: "Business Automation Consultancy Kenya | Leo Pisha",
-  description: "Leo Pisha engineers intelligent automation systems for business operations. Business process automation, AI-powered systems and systems integration for Kenyan and international businesses.",
+  title: "Business Automation Company Kenya | Leo Pisha",
+  description: "Leo Pisha is a business automation company in Kenya. We design and build automation systems that connect your tools, move information between teams and handle repetitive operational work reliably — business process automation, systems integration and custom automation engineering.",
   alternates: { canonical: "https://www.leopisha.co.ke/" },
   openGraph: {
     title: "Leo Pisha | Business Automation Consultancy",
